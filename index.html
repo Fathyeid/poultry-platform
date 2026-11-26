@@ -312,10 +312,10 @@ function donut(items){const tot=items.reduce((s,x)=>s+x.v,0);if(!tot)return `<di
  return `<div class="dn"><svg viewBox="0 0 160 160" width="160" height="160">${arcs}<text x="80" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#0f2a4a">${nf(tot)}</text><text x="80" y="94" text-anchor="middle" font-size="9" fill="#6b7f99">${t('u_birds')}</text></svg><div>${items.map((x,i)=>`<div class="lgd"><i style="background:${cols[i%6]}"></i>${esc(x.l)} <b>${nf(x.v/tot*100,0)}%</b></div>`).join('')}</div></div>`}
 function gauge(pct,label){const p=Math.max(0,Math.min(100,pct)),R=70,C=Math.PI*R,col=p>95?'#c0392b':p>=70?'#2e9e5b':'#c9a227';return `<div class="gg"><svg viewBox="0 0 180 110" width="220"><path d="M20 95 A70 70 0 0 1 160 95" fill="none" stroke="#e3ecf7" stroke-width="16" stroke-linecap="round"/><path d="M20 95 A70 70 0 0 1 160 95" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/><text x="90" y="88" text-anchor="middle" font-size="26" font-weight="700" fill="#0f2a4a">${nf(pct,0)}%</text></svg><small class="muted">${label}</small></div>`}
 function activity(){const d=S.data,fc=id=>(d.flocks.find(f=>f.id===id)||{}).code||'';const it=[];
- d.daily.forEach(r=>it.push({dt:r.rec_date,ic:'📝',tx:`${t('act_rec')} · ${fc(r.flock_id)} · ${t('r_mort')} ${r.mortality} · ${t('r_feed')} ${nf(r.feed_kg,0)}`}));
+ d.daily.forEach(r=>it.push({dt:r.rec_date,ic:'📝',tx:`${t('act_rec')} · ${fc(r.flock_id)} · ${t('c_mort2').split(' ')[0]} ${r.mortality} · ${nf(r.feed_kg,0)} ${t('u_kg')}`}));
  d.sales.forEach(s=>it.push({dt:s.sale_date,ic:'🛒',tx:`${t('act_sale')} · ${fc(s.flock_id)} · ${nf(saleTot(s),0)} ${s.currency||''}`}));
  d.vet.filter(v=>v.status==='done').forEach(v=>it.push({dt:v.rec_date,ic:'💉',tx:`${t('act_vet')} · ${fc(v.flock_id)}`}));
- d.expenses.forEach(x=>it.push({dt:x.exp_date||x.expense_date||'',ic:'💸',tx:`${t('act_exp')} · ${fc(x.flock_id)} · ${nf(x.amount,0)}`}));
+ d.expenses.forEach(x=>it.push({dt:x.exp_date||x.expense_date||'',ic:'💸',tx:`${t('act_exp')}${fc(x.flock_id)?' · '+fc(x.flock_id):''} · ${nf(x.amount,0)}`}));
  it.sort((a,b)=>a.dt<b.dt?1:-1);return it.slice(0,8)}
 function dashCharts(cs,op){const days=periodDays(),d=S.data;
  const per=[7,30,90,0].map(n=>`<button class="chip ${days===n?'on':''}" data-a="per" data-n="${n}">${n?n+' '+t('u_day'):t('p_all')}</button>`).join('');
