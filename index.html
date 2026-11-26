@@ -60,6 +60,7 @@ svg text{font-family:inherit}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #cfe0f5;background:#fff;color:#0b5cab;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}.chip.on{background:#0b5cab;color:#fff;border-color:#0b5cab}
 .dn{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.lgd{display:flex;align-items:center;gap:8px;margin:4px 0}.lgd i{width:12px;height:12px;border-radius:4px;display:inline-block}.gg{text-align:center}
 .act{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef3fa}.act i{font-style:normal;background:#eaf3ff;border-radius:10px;padding:6px}.act span{flex:1}.act small{color:#6b7f99}.empty{text-align:center;color:#6b7f99;padding:24px;background:#f6faff;border-radius:12px}
+.toast.ok{border-color:#2e9e5b;color:#1d7a44}.toast.err{border-color:#c0392b;color:#a32d20}.bad{border-color:#c0392b!important;background:#fff5f4}.fgrid.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fgrid .fc:has(input[type=checkbox]){grid-column:1/-1}.modal .box:has(.fgrid.two){width:min(760px,100%)}@media(max-width:700px){.fgrid.two{grid-template-columns:1fr}}.btn.red{background:#c0392b;color:#fff}
 </style></head><body><div id="app"></div>
 <script>
 const CFG={URL:'https://nimfkykshfijxbgwgkrg.supabase.co',ANON:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pbWZreWtzaGZpanhiZ3dna3JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODY4NzgsImV4cCI6MjExMTI2Mjg3OH0.ubwLjgwwTGkbIHdYHGJ6oyZ7F_-rkhvuEtN-eun1dT0',FEED:'https://fathyeid.github.io/feed-formulation/'};
@@ -205,6 +206,8 @@ Object.assign(D.en,{app:'Agritrade Pro | Poultry',sub:'Poultry business manageme
 Object.assign(D.ar,{app:'Agritrade Pro | الدواجن',sub:'إدارة أعمال الدواجن',brand_mod:'الدواجن',g_ov:'نظرة عامة',g_op:'العمليات',g_fi:'المالية',g_ad:'الإدارة',gs_ph:'ابحث عن قطيع أو عميل أو خامة...',gs_none:'لا نتائج',notif:'الإشعارات',nonotif:'لا توجد تنبيهات حالياً.',t_search:'تصفية هذا الجدول...',t_rows:'صف',t_prev:'السابق',t_next:'التالي',t_page:'صفحة',t_nomatch:'لا توجد صفوف مطابقة',crumb_home:'Agritrade Pro',hello:'مرحباً'});
 Object.assign(D.en,{qa_sale:'Record sale',qa_vet:'Record vet item',photo_cr:'Photo: Tiger Gang, CC BY-SA 4.0, Wikimedia Commons',empty_p:'No records in this period yet.',p_all:'All',trend_t:'Trends (all open and closed flocks)',c_feed2:'Feed per day (kg)',c_mort2:'Mortality per day (birds)',mix_t:'Live birds by flock',act_t:'Recent activity',act_rec:'Daily record',act_sale:'Sale',act_vet:'Vet item done',act_exp:'Expense'});
 Object.assign(D.ar,{qa_sale:'تسجيل بيع',qa_vet:'تسجيل بند بيطري',photo_cr:'الصورة: Tiger Gang، رخصة CC BY-SA 4.0، ويكيميديا كومنز',empty_p:'لا توجد سجلات في هذه الفترة بعد.',p_all:'الكل',trend_t:'الاتجاهات (كل القطعان)',c_feed2:'العلف يومياً (كجم)',c_mort2:'النفوق يومياً (طائر)',mix_t:'الطيور الحية حسب القطيع',act_t:'آخر الأنشطة',act_rec:'سجل يومي',act_sale:'بيع',act_vet:'تم بند بيطري',act_exp:'مصروف'});
+Object.assign(D.en,{deleted:'Deleted',req_f:'Required field',confirm_t:'Please confirm',confirm_y:'Yes, continue'});
+Object.assign(D.ar,{deleted:'تم الحذف',req_f:'حقل مطلوب',confirm_t:'يرجى التأكيد',confirm_y:'نعم، تابع'});
 const SK='pl_sb_session',LS=localStorage;
 let LANG=LS.getItem('suite_lang')==='ar'?'ar':'en';
 const t=(k,...a)=>{let s=(D[LANG][k]!==undefined?D[LANG][k]:k);a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -376,17 +379,21 @@ let AUD=[];
 function vAudit(){return `<div class="card"><h3>${t('au_t')}</h3><div class="tw"><table><tr><th>${t('au_time')}</th><th>${t('au_user')}</th><th>${t('au_act')}</th><th>${t('au_tbl')}</th></tr>`+AUD.map(a=>`<tr><td>${new Date(a.at).toLocaleString('en-GB')}</td><td>${esc(a.user_email||'')}</td><td>${a.action}</td><td>${a.tbl}</td></tr>`).join('')+'</table></div></div>'}
 const canW=()=>S.role==='admin'||S.role==='manager';
 /* ---------- forms ---------- */
-function fld(f){const v=f.v==null?'':f.v;
+function toast(m,k){const d=document.createElement('div');d.className='toast '+(k||'');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),k==='err'?5000:2500)}
+function askc(m){return new Promise(r=>{const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="box" style="max-width:420px"><h3>${t('confirm_t')}</h3><p>${esc(m)}</p><div class="bar"><button class="btn red" id="cy">${t('confirm_y')}</button><button class="btn ghost" id="cn">${t('cancel')}</button></div></div>`;document.body.appendChild(d);const e=v=>{d.remove();r(v)};d.querySelector('#cy').onclick=()=>e(true);d.querySelector('#cn').onclick=()=>e(false)})}
+window.alert=m=>toast(String(m),'err');
+function fld0(f){const v=f.v==null?'':f.v;
   if(f.type==='select')return `<label>${f.l}</label><select id="f_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
   if(f.type==='check')return `<label><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${f.l}</label>`;
   return `<label>${f.l}</label><input id="f_${f.k}" type="${f.type||'text'}" ${f.step?'step="'+f.step+'"':''} value="${esc(v)}">`}
 function form(title,fields,onsave,note){S.modal={title,fields,onsave,note};draw()}
+function fld(f){return `<div class="fc">${fld0(Object.assign({},f,{l:f.l+(f.req?' *':'')}))}</div>`}
 function readForm(fields){const o={};for(const f of fields){const e=document.getElementById('f_'+f.k);let v=f.type==='check'?e.checked:e.value.trim();if(f.type==='number')v=v===''?null:Number(v);else if(v===''&&f.type!=='check')v=null;if(f.req&&(v===null||v===''))throw new Error(f.l);o[f.k]=v}return o}
 const houseOpts=()=>S.data.houses.map(h=>[h.id,(S.data.sites.find(s=>s.id===h.site_id)||{}).name+' / '+h.name]);
 const flockOpts=()=>S.data.flocks.filter(f=>f.status==='open').map(f=>[f.id,f.code]);
 async function insR(tbl,o,up){return api(tbl+(up?'?on_conflict='+up:''),{method:'POST',body:o,prefer:(up?'resolution=merge-duplicates,':'')+'return=representation'})}
 async function ins(tbl,o,up){await insR(tbl,o,up);await load()}
-async function del(tbl,col,id){if(!confirm(t('sure')))return;await api(tbl+'?'+col+'=eq.'+encodeURIComponent(id),{method:'DELETE'});await load()}
+async function del(tbl,col,id){if(!await askc(t('sure')))return;await api(tbl+'?'+col+'=eq.'+encodeURIComponent(id),{method:'DELETE'});await load();toast(t('deleted'),'ok')}
 const ACT={
  go:e=>{S.route=e.dataset.r;if(S.route==='audit')loadAudit();draw()},
  flock:e=>{S.flock=e.dataset.id;S.route='flock';draw();scrollTo(0,0)},
@@ -401,13 +408,14 @@ const ACT={
  m_member:()=>form(t('u_add'),[{k:'email',l:t('u_email'),type:'email',req:1},{k:'name',l:t('u_name')},{k:'role',l:t('u_role'),type:'select',o:['viewer','manager','admin'].map(r=>[r,t('role_'+r)])}],o=>{o.email=o.email.toLowerCase();return ins('poultry_members',o)}),
  delrec:e=>del('poultry_daily','id',e.dataset.id),delsite:e=>del('poultry_sites','id',e.dataset.id),delhouse:e=>del('poultry_houses','id',e.dataset.id),delmember:e=>del('poultry_members','email',e.dataset.id),
  deltest:()=>del('poultry_sites','is_test','true'),
- saveset:()=>{LS.setItem('pl_dm',document.getElementById('s_dm').value);LS.setItem('pl_cm',document.getElementById('s_cm').value);alert(t('saved'))},
+ saveset:()=>{LS.setItem('pl_dm',document.getElementById('s_dm').value);LS.setItem('pl_cm',document.getElementById('s_cm').value);toast(t('saved'),'ok')},
  csv:e=>{const c=calc(S.data.flocks.find(f=>f.id===e.dataset.id));const rows=[['date','age_days','mortality','culls','feed_kg','water_l','avg_weight_g','temp_c','notes']].concat(c.recs.map(r=>[r.rec_date,dayDiff(c.f.placed_on,r.rec_date),r.mortality,r.culls,r.feed_kg,r.water_l??'',r.avg_weight_g??'',r.temp_c??'',(r.notes||'').replace(/"/g,'""')]));
   const b=new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+x+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c.f.code+'.csv';a.click()},
  lang:()=>{LANG=LANG==='ar'?'en':'ar';LS.setItem('suite_lang',LANG);draw()},
  signin:()=>{location.href=CFG.URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)},
  signout:()=>{LS.removeItem(SK);location.reload()},
- msave:async()=>{try{const o=readForm(S.modal.fields);const fn=S.modal.onsave;S.modal=null;await fn(o)}catch(e){alert(t('err')+e.message);draw()}},
+ msave:async()=>{document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));let o;try{o=readForm(S.modal.fields)}catch(e){const f=S.modal.fields.find(x=>x.l===e.message),el=f&&document.getElementById('f_'+f.k);if(el){el.classList.add('bad');el.focus()}toast(t('req_f')+': '+e.message,'err');return}
+  const fn=S.modal.onsave,keep=S.modal;S.modal=null;try{await fn(o);toast(t('saved'),'ok')}catch(e){S.modal=keep;draw();toast(t('err')+e.message,'err')}},
  mcancel:()=>{S.modal=null;draw()}};
 async function loadAudit(){try{AUD=await api('poultry_audit?select=*&order=at.desc&limit=200');draw()}catch(e){}}
 /* ---------- stage 2 ---------- */
@@ -481,7 +489,7 @@ Object.assign(ACT,{
   form(t('st_batch'),f,async o=>{const ins_=[];for(let i=1;i<=5;i++)if(o['i'+i+'m']&&o['i'+i+'q']>0)ins_.push({m:o['i'+i+'m'],q:o['i'+i+'q']});
    if(!ins_.length)throw new Error(t('st_inq',1));
    const need={};ins_.forEach(x=>need[x.m]=(need[x.m]||0)+x.q);const over=Object.keys(need).filter(m=>bal(m)<need[m]-1e-9).map(matName);
-   if(over.length&&!confirm(t('st_over',over.join(', '))))return load();
+   if(over.length&&!await askc(t('st_over',over.join(', '))))return load();
    const id=crypto.randomUUID();let tot=0;const mv=ins_.map(x=>{const c=avgCost(x.m)||0;tot+=c*x.q;return{material_id:x.m,move_date:o.date,qty:-x.q,unit_cost:c,kind:'production_in',batch_id:id}});
    mv.push({material_id:o.out,move_date:o.date,qty:o.qty,unit_cost:tot/o.qty,kind:'production_out',batch_id:id});
    await api('poultry_batches',{method:'POST',body:{id,batch_date:o.date,output_material_id:o.out,output_qty:o.qty,notes:o.notes},prefer:'return=minimal'});
@@ -694,7 +702,7 @@ function draw(){
   else if(S.busy&&!S.data){h=`<main><div class="center"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></main>`}
   else if(S.err){h=`<main><div class="center card">${t('loaderr')}<br><small>${esc(S.err)}</small></div></main>`}
   else{h=shellHtml(({dash:vDash,flocks:vFlocks,flock:vFlock,sites:vSites,stock:vStock,vet:vVet,sales:vSales,fin:vFin,hatch:vHatch,fleet:vFleet,trace:vTrace,layers:vLayers,cold:vCold,ledger:vLedger,reports:vReports,plan:vPlan,ai:vAi,mods:vMods,users:vUsers,audit:vAudit,set:vSet}[S.route]||vDash)())}
-  if(S.modal){h+=`<div class="modal"><div class="box"><h2>${esc(S.modal.title)}</h2>${S.modal.fields.map(fld).join('')}${S.modal.note?`<p class="muted" style="font-size:12px">${esc(S.modal.note)}</p>`:''}<div class="bar" style="margin-top:14px"><button class="btn" data-a="msave">${t('save')}</button><button class="btn ghost" style="color:#0b5cab" data-a="mcancel">${t('cancel')}</button></div></div></div>`}
+  if(S.modal){h+=`<div class="modal"><div class="box"><h2>${esc(S.modal.title)}</h2><div class="fgrid ${S.modal.fields.length>5?'two':''}">${S.modal.fields.map(fld).join('')}</div>${S.modal.note?`<p class="muted" style="font-size:12px">${esc(S.modal.note)}</p>`:''}<div class="bar" style="margin-top:14px"><button class="btn" data-a="msave">${t('save')}</button><button class="btn ghost" style="color:#0b5cab" data-a="mcancel">${t('cancel')}</button></div></div></div>`}
   document.getElementById('app').innerHTML=h;if(S.user&&S.role&&S.data)enhance()}
 init();draw();
 </script></body></html>
