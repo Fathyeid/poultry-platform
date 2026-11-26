@@ -61,6 +61,7 @@ svg text{font-family:inherit}
 .dn{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.lgd{display:flex;align-items:center;gap:8px;margin:4px 0}.lgd i{width:12px;height:12px;border-radius:4px;display:inline-block}.gg{text-align:center}
 .act{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef3fa}.act i{font-style:normal;background:#eaf3ff;border-radius:10px;padding:6px}.act span{flex:1}.act small{color:#6b7f99}.empty{text-align:center;color:#6b7f99;padding:24px;background:#f6faff;border-radius:12px}
 .toast.ok{border-color:#2e9e5b;color:#1d7a44}.toast.err{border-color:#c0392b;color:#a32d20}.bad{border-color:#c0392b!important;background:#fff5f4}.fgrid.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fgrid .fc:has(input[type=checkbox]){grid-column:1/-1}.modal .box:has(.fgrid.two){width:min(760px,100%)}@media(max-width:700px){.fgrid.two{grid-template-columns:1fr}}.btn.red{background:#c0392b;color:#fff}
+.drw-bg{position:fixed;inset:0;background:rgba(20,50,90,.35);z-index:70}.drw{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(400px,100%);background:#fff;padding:18px;overflow:auto;box-shadow:-10px 0 40px rgba(11,60,117,.25)}.kv{padding:9px 0;border-bottom:1px solid #eef3fa}.kv small{display:block;color:#6b7f99}.kv b{font-weight:600}.tt select{width:auto;max-width:200px}
 </style></head><body><div id="app"></div>
 <script>
 const CFG={URL:'https://nimfkykshfijxbgwgkrg.supabase.co',ANON:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pbWZreWtzaGZpanhiZ3dna3JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODY4NzgsImV4cCI6MjExMTI2Mjg3OH0.ubwLjgwwTGkbIHdYHGJ6oyZ7F_-rkhvuEtN-eun1dT0',FEED:'https://fathyeid.github.io/feed-formulation/'};
@@ -208,6 +209,8 @@ Object.assign(D.en,{qa_sale:'Record sale',qa_vet:'Record vet item',photo_cr:'Pho
 Object.assign(D.ar,{qa_sale:'تسجيل بيع',qa_vet:'تسجيل بند بيطري',photo_cr:'الصورة: Tiger Gang، رخصة CC BY-SA 4.0، ويكيميديا كومنز',empty_p:'لا توجد سجلات في هذه الفترة بعد.',p_all:'الكل',trend_t:'الاتجاهات (كل القطعان)',c_feed2:'العلف يومياً (كجم)',c_mort2:'النفوق يومياً (طائر)',mix_t:'الطيور الحية حسب القطيع',act_t:'آخر الأنشطة',act_rec:'سجل يومي',act_sale:'بيع',act_vet:'تم بند بيطري',act_exp:'مصروف'});
 Object.assign(D.en,{deleted:'Deleted',req_f:'Required field',confirm_t:'Please confirm',confirm_y:'Yes, continue'});
 Object.assign(D.ar,{deleted:'تم الحذف',req_f:'حقل مطلوب',confirm_t:'يرجى التأكيد',confirm_y:'نعم، تابع'});
+Object.assign(D.en,{t_all:'All',detail_t:'Record details'});Object.assign(D.ar,{t_all:'الكل',detail_t:'تفاصيل السجل'});
+Object.assign(D.en,{close:'Close'});Object.assign(D.ar,{close:'إغلاق'});
 const SK='pl_sb_session',LS=localStorage;
 let LANG=LS.getItem('suite_lang')==='ar'?'ar':'en';
 const t=(k,...a)=>{let s=(D[LANG][k]!==undefined?D[LANG][k]:k);a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -684,14 +687,19 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;const r=docu
 document.addEventListener('click',e=>{if(!e.target.closest('.bell')){const n=document.getElementById('notif');if(n)n.style.display='none'}if(!e.target.closest('.gs')){const r=document.getElementById('gsres');if(r)r.style.display='none'}});
 /* table enhancer: search, sort, pagination (presentation only) */
 function enhance(){document.querySelectorAll('#app .tw').forEach(tw=>{const tbl=tw.querySelector('table');if(!tbl||tw.dataset.enh)return;tw.dataset.enh=1;const head=tbl.rows[0];if(!head)return;const body=tbl.tBodies[0]||tbl;let rows=[...tbl.rows].slice(1);if(rows.length<2)return;
-  const st={q:'',p:0,ps:15,col:-1,dir:1};const tt=document.createElement('div');tt.className='tt';const cnt=document.createElement('small');
-  if(rows.length>5){const i=document.createElement('input');i.placeholder=t('t_search');i.oninput=()=>{st.q=i.value.toLowerCase();st.p=0;ap()};tt.appendChild(i)}tt.appendChild(cnt);tw.before(tt);
+  const st={q:'',p:0,ps:15,col:-1,dir:1,cf:{}};const tt=document.createElement('div');tt.className='tt';const cnt=document.createElement('small');
+  if(rows.length>5){const i=document.createElement('input');i.placeholder=t('t_search');i.oninput=()=>{st.q=i.value.toLowerCase();st.p=0;ap()};tt.appendChild(i)}[...head.cells].forEach((th,ci)=>{const vals=[...new Set(rows.map(r=>r.cells[ci]?r.cells[ci].textContent.trim():''))].filter(x=>x&&x.length<28);if(rows.length>4&&vals.length>=2&&vals.length<=8&&!vals.every(v=>/^[-\d.,%\s]+$/.test(v))){const sl=document.createElement('select');sl.innerHTML=`<option value="">${esc(th.textContent.trim())}: ${t('t_all')}</option>`+vals.sort().map(v=>`<option>${esc(v)}</option>`).join('');sl.onchange=()=>{st.cf[ci]=sl.value;st.p=0;ap()};tt.appendChild(sl)}});
+  tt.appendChild(cnt);tw.before(tt);
   const pg=document.createElement('div');pg.className='pg';tw.after(pg);
   const num=s=>{const x=parseFloat(String(s).replace(/[,%\s]/g,''));return isNaN(x)?null:x};
   [...head.cells].forEach((th,ci)=>{if(!th.textContent.trim())return;th.classList.add('srt');th.onclick=()=>{st.dir=st.col===ci?-st.dir:1;st.col=ci;rows.sort((a,b)=>{const x=a.cells[ci]?a.cells[ci].textContent.trim():'',y=b.cells[ci]?b.cells[ci].textContent.trim():'',nx=num(x),ny=num(y);return(nx!==null&&ny!==null?nx-ny:x.localeCompare(y))*st.dir});rows.forEach(r=>body.appendChild(r));[...head.cells].forEach(c=>c.removeAttribute('data-s'));th.setAttribute('data-s',st.dir);st.p=0;ap()}});
-  function ap(){const f=rows.filter(r=>!st.q||r.textContent.toLowerCase().includes(st.q));const pages=Math.max(1,Math.ceil(f.length/st.ps));st.p=Math.min(st.p,pages-1);rows.forEach(r=>r.style.display='none');f.slice(st.p*st.ps,(st.p+1)*st.ps).forEach(r=>r.style.display='');cnt.textContent=f.length+' '+t('t_rows')+(f.length===0?' · '+t('t_nomatch'):'');
+  function ap(){const f=rows.filter(r=>(!st.q||r.textContent.toLowerCase().includes(st.q))&&Object.keys(st.cf).every(k=>!st.cf[k]||(r.cells[k]&&r.cells[k].textContent.trim()===st.cf[k])));const pages=Math.max(1,Math.ceil(f.length/st.ps));st.p=Math.min(st.p,pages-1);rows.forEach(r=>r.style.display='none');f.slice(st.p*st.ps,(st.p+1)*st.ps).forEach(r=>r.style.display='');cnt.textContent=f.length+' '+t('t_rows')+(f.length===0?' · '+t('t_nomatch'):'');
    pg.innerHTML=pages>1?`<button class="btn sm ghost" ${st.p?'':'disabled'}>${t('t_prev')}</button><span>${t('t_page')} ${st.p+1} / ${pages}</span><button class="btn sm ghost" ${st.p<pages-1?'':'disabled'}>${t('t_next')}</button>`:'';if(pages>1){const b=pg.querySelectorAll('button');b[0].onclick=()=>{st.p--;ap()};b[1].onclick=()=>{st.p++;ap()}}}
+  rows.forEach(r=>{if(r.dataset.a)return;r.style.cursor='zoom-in';r.onclick=ev=>{if(ev.target.closest('button,a,input,select'))return;openDrawer(head,r)}});
   ap()})}
+function openDrawer(head,r){const o=document.createElement('div');o.className='drw-bg';const kv=[...r.cells].map((c,i)=>({k:head.cells[i]?head.cells[i].textContent.trim():'',v:c.textContent.trim()})).filter(x=>x.k||x.v);
+ o.innerHTML=`<div class="drw"><div class="bar"><h3 style="flex:1;margin:0">${t('detail_t')}</h3><button class="btn ghost" id="dx">✕ ${t('close')}</button></div>${kv.map(x=>`<div class="kv"><small>${esc(x.k)}</small><b>${esc(x.v||'—')}</b></div>`).join('')}</div>`;
+ document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('#dx').onclick=cl;o.onclick=e=>{if(e.target===o)cl()}}
 
 function draw(){
   const ar=LANG==='ar';document.documentElement.lang=LANG;document.documentElement.dir=ar?'rtl':'ltr';document.title=t('app');
