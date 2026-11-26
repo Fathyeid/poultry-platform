@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poultry Intelligence Platform</title>
+<style>
+:root{--bg:#eef5fb;--card:#fff;--pri:#0b5cab;--pri2:#e3effa;--gold:#c9a227;--tx:#16273a;--mu:#5d7186;--bd:#d6e2ee;--ok:#1b8a4b;--wr:#d98a00;--er:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+header{background:linear-gradient(90deg,#0b3d75,#0b5cab);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+header h1{font-size:18px;margin:0;flex:1;min-width:180px}header .sp{flex:1}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-size:14px;cursor:pointer}.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}.btn.gold{background:var(--gold);color:#222}.btn.sm{padding:4px 9px;font-size:12px}.btn.red{background:var(--er)}
+header .btn.ghost{color:#fff}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--bd)}
+nav a{padding:7px 13px;border-radius:20px;cursor:pointer;color:var(--pri);font-weight:600;font-size:14px}nav a.on{background:var(--pri);color:#fff}
+main{max-width:1250px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:12px}.k{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(11,60,117,.06)}
+.kpi .v{font-size:26px;font-weight:700;color:var(--pri)}.kpi .l{color:var(--mu);font-size:13px}.kpi .s{font-size:12px;color:var(--mu);margin-top:3px}
+h2{font-size:18px;margin:4px 0 10px}h3{font-size:15px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:start;white-space:nowrap}th{background:var(--pri2);color:#234}
+.tw{overflow-x:auto}.muted{color:var(--mu)}.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--pri2);color:var(--pri)}
+.tag.ok{background:#dff3e7;color:var(--ok)}.tag.wr{background:#fff0cf;color:#8a5a00}.tag.er{background:#fbe0dc;color:var(--er)}.tag.test{background:#ffe8a3;color:#6b4e00;font-weight:700}
+.alert{padding:9px 12px;border-radius:10px;margin:6px 0;font-size:14px}.alert.wr{background:#fff0cf}.alert.er{background:#fbe0dc}.alert.ok{background:#dff3e7}.alert.in{background:var(--pri2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.mod{border-inline-start:4px solid var(--bd)}.mod.live{border-color:var(--ok)}.mod.part{border-color:var(--wr)}
+.modal{position:fixed;inset:0;background:rgba(10,30,55,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}
+.modal .box{background:#fff;border-radius:14px;padding:18px;width:min(560px,100%)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero{background:linear-gradient(120deg,#0b5cab,#1a7bd0);color:#fff;border-radius:16px;padding:22px;margin-bottom:14px}
+.center{max-width:520px;margin:50px auto;text-align:center}
+svg text{font-family:inherit}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.two{grid-template-columns:1fr}main{padding:10px}}
+</style></head><body><div id="app"></div>
+<script>
+const CFG={URL:'https://nimfkykshfijxbgwgkrg.supabase.co',ANON:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pbWZreWtzaGZpanhiZ3dna3JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODY4NzgsImV4cCI6MjExMTI2Mjg3OH0.ubwLjgwwTGkbIHdYHGJ6oyZ7F_-rkhvuEtN-eun1dT0',FEED:'https://fathyeid.github.io/feed-formulation/'};
+const D={en:{
+app:'Poultry Intelligence Platform',sub:'Integrated poultry company management',signin:'Sign in with Google',signout:'Sign out',lang:'العربية',
+welcome:'One connected system for the whole poultry value chain',welcome2:'Sign in to see the control tower, flocks and daily records. Data is private and shared only with the members the administrator adds.',
+noaccess:'Your account has no access yet',noaccess2:'Ask the administrator to add your email as a member:',loading:'Loading…',loaderr:'Could not load data. Check the connection and reload.',
+n_dash:'Control Tower',n_flocks:'Flocks',n_daily:'Daily record',n_sites:'Sites & houses',n_mods:'Modules',n_users:'Members',n_audit:'Audit log',n_set:'Settings',
+k_open:'Open flocks',k_houses:'Houses',k_live:'Live birds',k_util:'Capacity used',k_mort:'Cumulative mortality',k_fcr:'Average FCR',k_adg:'Average ADG',k_feedtoday:'Feed today',k_feedtot:'Feed to date',k_cost:'Direct cost to date',k_cpk:'Cost per kg live',k_rec:'Flocks recorded today',
+u_birds:'birds',u_kg:'kg',u_g:'g',u_gd:'g/day',u_day:'days',u_t:'t',
+s_fcrdef:'feed ÷ live weight of remaining birds',s_costnote:'chicks + feed only (other costs come in later stages)',s_noprice:'enter chick and feed prices on the flock',s_nodata:'no weight records yet',s_weighted:'weighted by live birds',
+alerts:'Alerts',noalerts:'No alerts from the current rules.',a_missing:'No record today for flock {0}',a_mort:'Daily mortality {1}% on {2} in flock {0} is above the {3}% limit',a_cum:'Cumulative mortality {1}% in flock {0} is above the {2}% limit',a_wt:'No weight record for 7+ days in flock {0}',
+a_rules:'Rules and limits are adjustable in Settings. They are not breed standards.',
+flocks_t:'Flock performance',f_code:'Flock',f_site:'Site / house',f_breed:'Breed',f_placed:'Placed',f_age:'Age',f_live:'Live',f_mort:'Mortality %',f_feed:'Feed (kg)',f_w:'Avg weight (g)',f_fcr:'FCR',f_adg:'ADG (g/day)',f_epef:'EPEF',f_status:'Status',f_open:'Open',f_closed:'Closed',f_livab:'Livability',
+add_site:'Add site',add_house:'Add house',add_flock:'Add flock',add_rec:'Add daily record',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',close_flock:'Close flock',export:'Export CSV',back:'Back',
+site_name:'Site name',site_kind:'Site type',site_loc:'Location',site_test:'This is test data',
+kind_broiler_farm:'Broiler farm',kind_parent_farm:'Parent stock farm',kind_layer_farm:'Layer farm',kind_hatchery:'Hatchery',kind_feed_mill:'Feed mill',kind_slaughterhouse:'Slaughterhouse',kind_processing:'Processing plant',kind_cold_store:'Cold store',kind_other:'Other',
+h_name:'House name',h_cap:'Capacity (birds)',h_area:'Area (m²)',h_site:'Site',
+fl_house:'House',fl_code:'Flock code',fl_breed:'Breed / strain',fl_date:'Placement date',fl_count:'Chicks placed',fl_cw:'Chick weight at placement (g), edit to your actual',fl_cp:'Chick price (per bird)',fl_fp:'Feed price (per kg)',fl_cur:'Currency',fl_notes:'Notes',
+r_flock:'Flock',r_date:'Date',r_mort:'Mortality (birds)',r_cull:'Culls (birds)',r_feed:'Feed consumed (kg)',r_water:'Water (litres)',r_wt:'Average weight (g)',r_temp:'Temperature (°C)',r_notes:'Notes',r_over:'Saving on a date that already has a record replaces it.',
+records:'Daily records',norec:'No records yet.',nodata:'No data yet. Add a site, a house, a flock and its daily records.',
+c_wt:'Average weight (g) by age',c_mort:'Daily mortality (birds)',c_feed:'Daily feed (kg)',c_day:'Day',
+closed_on:'Closing date',sure:'Delete this? This cannot be undone.',test_banner:'The system contains TEST data (marked). It is not real company data.',del_test:'Delete all test data',
+feedlink:'Formulate feed in Feed Formulation Intelligence',feedmill_note:'Feed formulation is done in the Feed Formulation Intelligence app; this platform will link its batches here in a later stage.',
+m_title:'Platform modules',m_live:'Live now',m_part:'Data model ready, screens later',m_plan:'Planned stage',
+m_desc:'One connected system. Stage 1 delivers the shared data model, the control tower and the broiler farm daily records. Each next stage adds modules on the same data.',
+mod1:'Control tower',mod2:'Broiler farms: flocks, houses, daily records, FCR, ADG',mod3:'Sites and houses (all site types)',mod4:'Roles, members and audit log',mod5:'Feed formulation (separate app, linked)',
+mod6:'Procurement and raw materials',mod7:'Feed mill production',mod8:'Parent stock and hatching eggs',mod9:'Hatchery',mod10:'Veterinary, vaccination and biosecurity',mod11:'Slaughterhouse and processing',mod12:'Cold storage and inventory',mod13:'Sales and customers',mod14:'Fleet and distribution',mod15:'Finance, costs and profitability',mod16:'Planning and forecasting',mod17:'Alerts and AI assistant',mod18:'Traceability',mod19:'Layer farms',mod20:'Reports and exports',
+u_add:'Add member',u_email:'Email',u_name:'Name',u_role:'Role',role_admin:'Administrator',role_manager:'Manager (can enter data)',role_viewer:'Viewer (read only)',u_note:'The administrator (fathyeid620@gmail.com) always has full access. Members sign in with the same Google email.',
+au_t:'Last 200 changes',au_time:'Time',au_user:'User',au_act:'Action',au_tbl:'Table',
+set_t:'Alert limits',set_dm:'Daily mortality limit (% of live birds)',set_cm:'Cumulative mortality limit (%)',set_note:'These are starting values you can change. They are not breed standards. Saved on this device.',
+role:'Role',err:'Error: ',saved:'Saved',
+help_fcr:'FCR = total feed to the date of the last weighing ÷ (live birds × average weight). It excludes the weight of dead birds.',
+help_adg:'ADG = (average weight − chick weight at placement) ÷ age in days.',help_epef:'EPEF = livability % × average weight (kg) × 100 ÷ (FCR × age in days).'
+},ar:{
+app:'منصة الدواجن الذكية',sub:'إدارة متكاملة لشركات الدواجن',signin:'تسجيل الدخول بجوجل',signout:'تسجيل الخروج',lang:'English',
+welcome:'منظومة واحدة مترابطة لكل سلسلة إنتاج الدواجن',welcome2:'سجّل الدخول لمشاهدة مركز القيادة والقطعان والسجلات اليومية. البيانات خاصة ولا يراها إلا الأعضاء الذين يضيفهم المدير.',
+noaccess:'حسابك ليس له صلاحية بعد',noaccess2:'اطلب من المدير إضافة بريدك كعضو:',loading:'جارٍ التحميل…',loaderr:'تعذّر تحميل البيانات. تحقق من الاتصال وأعد التحميل.',
+n_dash:'مركز القيادة',n_flocks:'القطعان',n_daily:'السجل اليومي',n_sites:'المواقع والعنابر',n_mods:'الوحدات',n_users:'الأعضاء',n_audit:'سجل التدقيق',n_set:'الإعدادات',
+k_open:'القطعان المفتوحة',k_houses:'العنابر',k_live:'الطيور الحية',k_util:'نسبة استغلال السعة',k_mort:'النفوق التراكمي',k_fcr:'متوسط معامل التحويل',k_adg:'متوسط الزيادة اليومية',k_feedtoday:'علف اليوم',k_feedtot:'العلف حتى الآن',k_cost:'التكلفة المباشرة حتى الآن',k_cpk:'التكلفة لكل كجم حي',k_rec:'قطعان سُجّلت اليوم',
+u_birds:'طائر',u_kg:'كجم',u_g:'جم',u_gd:'جم/يوم',u_day:'يوم',u_t:'طن',
+s_fcrdef:'العلف ÷ وزن الطيور الحية المتبقية',s_costnote:'الكتاكيت والعلف فقط (باقي التكاليف في المراحل القادمة)',s_noprice:'أدخل سعر الكتكوت والعلف في القطيع',s_nodata:'لا توجد أوزان مسجلة بعد',s_weighted:'مرجّح بعدد الطيور الحية',
+alerts:'التنبيهات',noalerts:'لا توجد تنبيهات حسب القواعد الحالية.',a_missing:'لا يوجد سجل اليوم للقطيع {0}',a_mort:'نفوق يومي {1}٪ بتاريخ {2} في القطيع {0} أعلى من الحد {3}٪',a_cum:'النفوق التراكمي {1}٪ في القطيع {0} أعلى من الحد {2}٪',a_wt:'لا يوجد وزن مسجل منذ 7 أيام أو أكثر في القطيع {0}',
+a_rules:'القواعد والحدود قابلة للتعديل من الإعدادات، وهي ليست معايير سلالة.',
+flocks_t:'أداء القطعان',f_code:'القطيع',f_site:'الموقع / العنبر',f_breed:'السلالة',f_placed:'تاريخ الاستلام',f_age:'العمر',f_live:'الحي',f_mort:'النفوق ٪',f_feed:'العلف (كجم)',f_w:'متوسط الوزن (جم)',f_fcr:'معامل التحويل',f_adg:'الزيادة اليومية (جم/يوم)',f_epef:'معامل الكفاءة EPEF',f_status:'الحالة',f_open:'مفتوح',f_closed:'مغلق',f_livab:'نسبة الحياة',
+add_site:'إضافة موقع',add_house:'إضافة عنبر',add_flock:'إضافة قطيع',add_rec:'إضافة سجل يومي',edit:'تعديل',del:'حذف',save:'حفظ',cancel:'إلغاء',close_flock:'إغلاق القطيع',export:'تصدير CSV',back:'رجوع',
+site_name:'اسم الموقع',site_kind:'نوع الموقع',site_loc:'المكان',site_test:'هذه بيانات تجريبية',
+kind_broiler_farm:'مزرعة تسمين',kind_parent_farm:'مزرعة أمهات',kind_layer_farm:'مزرعة بياض',kind_hatchery:'مفرخة',kind_feed_mill:'مصنع أعلاف',kind_slaughterhouse:'مجزر',kind_processing:'مصنع تصنيع',kind_cold_store:'ثلاجة تخزين',kind_other:'أخرى',
+h_name:'اسم العنبر',h_cap:'السعة (طائر)',h_area:'المساحة (م²)',h_site:'الموقع',
+fl_house:'العنبر',fl_code:'كود القطيع',fl_breed:'السلالة',fl_date:'تاريخ الاستلام',fl_count:'عدد الكتاكيت المستلمة',fl_cw:'وزن الكتكوت عند الاستلام (جم)، عدّله حسب الفعلي',fl_cp:'سعر الكتكوت (للطائر)',fl_fp:'سعر العلف (للكجم)',fl_cur:'العملة',fl_notes:'ملاحظات',
+r_flock:'القطيع',r_date:'التاريخ',r_mort:'النفوق (طائر)',r_cull:'المستبعد (طائر)',r_feed:'العلف المستهلك (كجم)',r_water:'المياه (لتر)',r_wt:'متوسط الوزن (جم)',r_temp:'الحرارة (°م)',r_notes:'ملاحظات',r_over:'الحفظ في تاريخ له سجل سابق يستبدل السجل.',
+records:'السجلات اليومية',norec:'لا توجد سجلات بعد.',nodata:'لا توجد بيانات بعد. أضف موقعاً ثم عنبراً ثم قطيعاً وسجلاته اليومية.',
+c_wt:'متوسط الوزن (جم) حسب العمر',c_mort:'النفوق اليومي (طائر)',c_feed:'العلف اليومي (كجم)',c_day:'اليوم',
+closed_on:'تاريخ الإغلاق',sure:'حذف هذا العنصر؟ لا يمكن التراجع.',test_banner:'النظام يحتوي على بيانات تجريبية (عليها علامة). وهي ليست بيانات الشركة الحقيقية.',del_test:'حذف كل البيانات التجريبية',
+feedlink:'تركيب العليقة في تطبيق تركيب الأعلاف',feedmill_note:'تركيب الأعلاف يتم في تطبيق تركيب الأعلاف، وستُربط دفعاته هنا في مرحلة لاحقة.',
+m_title:'وحدات المنصة',m_live:'تعمل الآن',m_part:'نموذج البيانات جاهز والشاشات لاحقاً',m_plan:'مرحلة قادمة',
+m_desc:'منظومة واحدة مترابطة. المرحلة الأولى تقدم نموذج البيانات المشترك ومركز القيادة والسجلات اليومية لمزارع التسمين. كل مرحلة قادمة تضيف وحدات على نفس البيانات.',
+mod1:'مركز القيادة',mod2:'مزارع التسمين: القطعان والعنابر والسجلات اليومية ومعامل التحويل والزيادة اليومية',mod3:'المواقع والعنابر (كل أنواع المواقع)',mod4:'الصلاحيات والأعضاء وسجل التدقيق',mod5:'تركيب الأعلاف (تطبيق منفصل ومربوط)',
+mod6:'المشتريات والمواد الخام',mod7:'إنتاج مصنع الأعلاف',mod8:'الأمهات وبيض التفريخ',mod9:'المفرخة',mod10:'الطب البيطري والتحصينات والأمن الحيوي',mod11:'المجزر والتصنيع',mod12:'التخزين والتبريد والمخزون',mod13:'المبيعات والعملاء',mod14:'النقل والتوزيع',mod15:'المالية والتكاليف والربحية',mod16:'التخطيط والتنبؤ',mod17:'التنبيهات والمساعد الذكي',mod18:'التتبع',mod19:'مزارع البياض',mod20:'التقارير والتصدير',
+u_add:'إضافة عضو',u_email:'البريد',u_name:'الاسم',u_role:'الدور',role_admin:'مدير النظام',role_manager:'مدير تشغيل (يدخل البيانات)',role_viewer:'مشاهد (قراءة فقط)',u_note:'مدير النظام (fathyeid620@gmail.com) له صلاحية كاملة دائماً. الأعضاء يدخلون بنفس بريد جوجل.',
+au_t:'آخر 200 تغيير',au_time:'الوقت',au_user:'المستخدم',au_act:'الإجراء',au_tbl:'الجدول',
+set_t:'حدود التنبيه',set_dm:'حد النفوق اليومي (٪ من الطيور الحية)',set_cm:'حد النفوق التراكمي (٪)',set_note:'قيم ابتدائية يمكنك تغييرها، وهي ليست معايير سلالة. تُحفظ على هذا الجهاز.',
+role:'الدور',err:'خطأ: ',saved:'تم الحفظ',
+help_fcr:'معامل التحويل = العلف الكلي حتى تاريخ آخر وزن ÷ (الطيور الحية × متوسط الوزن). لا يشمل وزن الطيور النافقة.',
+help_adg:'الزيادة اليومية = (متوسط الوزن − وزن الكتكوت عند الاستلام) ÷ العمر بالأيام.',help_epef:'EPEF = نسبة الحياة ٪ × متوسط الوزن (كجم) × 100 ÷ (معامل التحويل × العمر بالأيام).'
+}};
+const SK='pl_sb_session',LS=localStorage;
+let LANG=LS.getItem('suite_lang')==='ar'?'ar':'en';
+const t=(k,...a)=>{let s=(D[LANG][k]!==undefined?D[LANG][k]:k);a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const S={route:'dash',flock:null,user:null,role:null,data:null,err:null,modal:null,chart:'wt',busy:true};
+let sess=null;try{sess=JSON.parse(LS.getItem(SK)||'null')}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
+const H=tok=>({apikey:CFG.ANON,Authorization:'Bearer '+(tok||CFG.ANON),'Content-Type':'application/json'});
+async function refresh(){const r=await fetch(CFG.URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:sess.refresh_token})});if(!r.ok)throw new Error('auth');const j=await r.json();sess={access_token:j.access_token,refresh_token:j.refresh_token};LS.setItem(SK,JSON.stringify(sess))}
+async function api(path,o={}){
+  const go=()=>fetch(CFG.URL+'/rest/v1/'+path,{method:o.method||'GET',headers:Object.assign(H(sess.access_token),o.prefer?{Prefer:o.prefer}:{},o.range?{Range:o.range}:{}),body:o.body?JSON.stringify(o.body):undefined});
+  let r=await go();if(r.status===401){await refresh();r=await go()}
+  if(!r.ok){let m=await r.text();try{m=JSON.parse(m).message||m}catch(e){}throw new Error(m)}
+  const x=await r.text();return x?JSON.parse(x):null}
+async function all(tbl,order){let out=[],i=0;for(;;){const p=await api(tbl+'?select=*&order='+order,{range:i+'-'+(i+999)});out=out.concat(p);if(p.length<1000)break;i+=1000}return out}
+async function load(){
+  S.busy=true;draw();
+  try{
+    const [sites,houses,flocks,daily]=await Promise.all([all('poultry_sites','created_at'),all('poultry_houses','created_at'),all('poultry_flocks','placed_on.desc'),all('poultry_daily','rec_date')]);
+    S.data={sites,houses,flocks,daily,members:[],audit:[]};
+    if(S.role==='admin'){S.data.members=await all('poultry_members','email')}
+    S.err=null;
+  }catch(e){S.err=e.message}
+  S.busy=false;draw()}
+async function init(){
+  if(location.hash.includes('access_token=')){const p=new URLSearchParams(location.hash.slice(1));sess={access_token:p.get('access_token'),refresh_token:p.get('refresh_token')};LS.setItem(SK,JSON.stringify(sess));history.replaceState(null,'',location.pathname+location.search)}
+  if(!sess){S.busy=false;return draw()}
+  try{
+    let r=await fetch(CFG.URL+'/auth/v1/user',{headers:H(sess.access_token)});
+    if(r.status===401){await refresh();r=await fetch(CFG.URL+'/auth/v1/user',{headers:H(sess.access_token)})}
+    if(!r.ok)throw 0;const u=await r.json();S.user={email:(u.email||'').toLowerCase(),name:(u.user_metadata&&u.user_metadata.full_name)||u.email,id:u.id};
+    S.role=await api('rpc/poultry_role',{method:'POST',body:{}});
+    if(!S.role){S.busy=false;return draw()}
+    await load()
+  }catch(e){LS.removeItem(SK);sess=null;S.user=null;S.busy=false;draw()}}
+/* ---------- calculations ---------- */
+function calc(f){
+  const recs=S.data.daily.filter(d=>d.flock_id===f.id).sort((a,b)=>a.rec_date<b.rec_date?-1:1);
+  const dead=recs.reduce((s,r)=>s+r.mortality,0),culls=recs.reduce((s,r)=>s+r.culls,0),feed=recs.reduce((s,r)=>s+Number(r.feed_kg),0);
+  const live=f.placed_count-dead-culls;const last=recs[recs.length-1];
+  const wr=[...recs].reverse().find(r=>r.avg_weight_g!=null);
+  const end=f.status==='closed'&&f.closed_on?f.closed_on:today();
+  const age=Math.max(0,dayDiff(f.placed_on,end));
+  let w=null,fcr=null,adg=null,epef=null,wAge=null;
+  if(wr){w=Number(wr.avg_weight_g);wAge=dayDiff(f.placed_on,wr.rec_date);
+    const upto=recs.filter(r=>r.rec_date<=wr.rec_date);
+    const liveW=f.placed_count-upto.reduce((s,r)=>s+r.mortality+r.culls,0);
+    const feedW=upto.reduce((s,r)=>s+Number(r.feed_kg),0);
+    if(liveW>0&&w>0&&feedW>0)fcr=feedW/(liveW*w/1000);
+    if(wAge>0)adg=(w-Number(f.chick_weight_g||0))/wAge;
+    if(fcr&&wAge>0)epef=(liveW/f.placed_count*100)*(w/1000)*100/(fcr*wAge)}
+  const cost=(f.chick_price!=null&&f.feed_price_per_kg!=null)?f.placed_count*Number(f.chick_price)+feed*Number(f.feed_price_per_kg):null;
+  const liveKg=w!=null?live*w/1000:null;
+  const house=S.data.houses.find(h=>h.id===f.house_id)||{},site=S.data.sites.find(s=>s.id===house.site_id)||{};
+  return{f,recs,dead,culls,feed,live,last,w,wAge,fcr,adg,epef,age,cost,liveKg,cpk:cost!=null&&liveKg?cost/liveKg:null,mortPct:dead/f.placed_count*100,totLossPct:(dead+culls)/f.placed_count*100,livab:live/f.placed_count*100,house,site,today:recs.find(r=>r.rec_date===today())}}
+const LIM=()=>({dm:Number(LS.getItem('pl_dm')||0.5),cm:Number(LS.getItem('pl_cm')||5)});
+function alerts(cs){const L=LIM(),out=[];
+  cs.filter(c=>c.f.status==='open').forEach(c=>{
+    if(!c.today)out.push(['wr',t('a_missing',c.f.code)]);
+    let liveB=c.f.placed_count;c.recs.forEach(r=>{const p=r.mortality/liveB*100;if(p>L.dm&&dayDiff(r.rec_date,today())<=7)out.push(['er',t('a_mort',c.f.code,nf(p,2),r.rec_date,L.dm)]);liveB-=r.mortality+r.culls});
+    if(c.mortPct>L.cm)out.push(['er',t('a_cum',c.f.code,nf(c.mortPct,2),L.cm)]);
+    const lw=[...c.recs].reverse().find(r=>r.avg_weight_g!=null);if(c.age>=7&&(!lw||dayDiff(lw.rec_date,today())>=7))out.push(['wr',t('a_wt',c.f.code)])});
+  return out}
+/* ---------- charts ---------- */
+function chart(pts,{bars=false,color='#0b5cab',xl='',yl=''}){
+  if(!pts.length)return '<div class="muted">'+t('norec')+'</div>';
+  const W=560,Hh=220,p=36,xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs,x0+1),y1=Math.max(...ys,1)*1.1;
+  const X=x=>p+(x-x0)/(x1-x0||1)*(W-p-10),Y=y=>Hh-24-(y/y1)*(Hh-40);let g='';
+  for(let i=0;i<=4;i++){const v=y1/1.1*i/4,yy=Y(v);g+=`<line x1="${p}" x2="${W-6}" y1="${yy}" y2="${yy}" stroke="#e1eaf3"/><text x="${p-4}" y="${yy+4}" font-size="10" text-anchor="end" fill="#5d7186">${nf(v,v<10?1:0)}</text>`}
+  let body='';
+  if(bars){const bw=Math.max(2,(W-p-10)/(x1-x0+1)*.7);pts.forEach(a=>body+=`<rect x="${X(a[0])-bw/2}" y="${Y(a[1])}" width="${bw}" height="${Hh-24-Y(a[1])}" fill="${color}" rx="1"/>`)}
+  else{body=`<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${pts.map(a=>X(a[0])+','+Y(a[1])).join(' ')}"/>`+pts.map(a=>`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="3" fill="${color}"/>`).join('')}
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="direction:ltr"><text x="${W/2}" y="${Hh-4}" font-size="11" text-anchor="middle" fill="#5d7186">${esc(xl)}</text>${g}${body}<text x="${p}" y="${Hh-10}" font-size="10" fill="#5d7186">${x0}</text><text x="${W-8}" y="${Hh-10}" font-size="10" text-anchor="end" fill="#5d7186">${x1}</text></svg>`}
+/* ---------- views ---------- */
+const kpi=(l,v,s,u)=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}${u?' <small style="font-size:13px;color:#5d7186">'+u+'</small>':''}</div>${s?'<div class="s">'+s+'</div>':''}</div>`;
+function vDash(){
+  const d=S.data,cs=d.flocks.map(calc),op=cs.filter(c=>c.f.status==='open');
+  if(!d.flocks.length)return `<div class="card"><h2>${t('n_dash')}</h2><p>${t('nodata')}</p><div class="bar">${canW()?`<button class="btn" data-a="m_site">${t('add_site')}</button> <button class="btn ghost" data-a="m_house" style="color:#0b5cab">${t('add_house')}</button> <button class="btn ghost" data-a="m_flock" style="color:#0b5cab">${t('add_flock')}</button>`:''}</div></div>`;
+  const live=op.reduce((s,c)=>s+c.live,0),placed=op.reduce((s,c)=>s+c.f.placed_count,0),dead=op.reduce((s,c)=>s+c.dead,0);
+  const cap=[...new Set(op.map(c=>c.house.id))].reduce((s,id)=>s+(d.houses.find(h=>h.id===id).capacity||0),0);
+  const wc=op.filter(c=>c.fcr!=null),fcr=wc.length?wc.reduce((s,c)=>s+c.fcr*c.live,0)/wc.reduce((s,c)=>s+c.live,0):null;
+  const wa=op.filter(c=>c.adg!=null),adg=wa.length?wa.reduce((s,c)=>s+c.adg*c.live,0)/wa.reduce((s,c)=>s+c.live,0):null;
+  const ft=op.reduce((s,c)=>s+(c.today?Number(c.today.feed_kg):0),0),fa=op.reduce((s,c)=>s+c.feed,0);
+  const priced=op.filter(c=>c.cost!=null),cost=priced.reduce((s,c)=>s+c.cost,0),cur=priced[0]?priced[0].f.currency:'';
+  const pk=op.filter(c=>c.cpk!=null),cpk=pk.length&&pk.every(c=>c.f.currency===pk[0].f.currency)?pk.reduce((s,c)=>s+c.cost,0)/pk.reduce((s,c)=>s+c.liveKg,0):null;
+  const al=alerts(cs),test=d.sites.some(s=>s.is_test);
+  const sel=cs.find(c=>c.f.id===S.flock)||op[0]||cs[0];
+  return (test?`<div class="alert wr">⚠ ${t('test_banner')}</div>`:'')+`
+  <div class="grid k">
+  ${kpi(t('k_open'),op.length,'',t('n_flocks'))}${kpi(t('k_live'),nf(live),placed?nf(live/placed*100,1)+'% '+t('f_livab'):'',t('u_birds'))}
+  ${kpi(t('k_util'),cap?nf(live/cap*100,0)+'%':'—','',cap?nf(live)+' / '+nf(cap):'')}${kpi(t('k_mort'),placed?nf(dead/placed*100,2)+'%':'—',nf(dead)+' '+t('u_birds'))}
+  ${kpi(t('k_fcr'),fcr!=null?nf(fcr,2):'—',fcr!=null?t('s_weighted'):t('s_nodata'))}${kpi(t('k_adg'),adg!=null?nf(adg,1):'—',adg!=null?t('s_weighted'):t('s_nodata'),adg!=null?t('u_gd'):'')}
+  ${kpi(t('k_feedtoday'),nf(ft,0),nf(op.filter(c=>c.today).length)+' / '+op.length+' '+t('k_rec'),t('u_kg'))}${kpi(t('k_feedtot'),nf(fa/1000,1),'',t('u_t'))}
+  ${kpi(t('k_cost'),priced.length?nf(cost,0):'—',priced.length?cur+' · '+t('s_costnote'):t('s_noprice'))}${kpi(t('k_cpk'),cpk!=null?nf(cpk,2):'—',cpk!=null?pk[0].f.currency:t('s_noprice'))}
+  </div>
+  <div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('alerts')}</h3>${al.length?al.map(a=>`<div class="alert ${a[0]}">${esc(a[1])}</div>`).join(''):`<div class="alert ok">${t('noalerts')}</div>`}<div class="muted" style="font-size:12px">${t('a_rules')}</div></div>
+  <div class="card"><h3>${sel?esc(sel.f.code):''} — ${t('c_wt')}</h3>${chart(sel?sel.recs.filter(r=>r.avg_weight_g!=null).map(r=>[dayDiff(sel.f.placed_on,r.rec_date),Number(r.avg_weight_g)]):[],{xl:t('c_day')})}
+  <div class="bar"><select data-a="pick">${cs.map(c=>`<option value="${c.f.id}" ${sel&&c.f.id===sel.f.id?'selected':''}>${esc(c.f.code)}</option>`).join('')}</select></div></div></div>
+  <div class="card" style="margin-top:12px"><h3>${t('flocks_t')}</h3>${flockTable(cs)}</div>`}
+function flockTable(cs){return `<div class="tw"><table><tr><th>${t('f_code')}</th><th>${t('f_site')}</th><th>${t('f_age')}</th><th>${t('f_live')}</th><th>${t('f_mort')}</th><th>${t('f_feed')}</th><th>${t('f_w')}</th><th title="${esc(t('help_fcr'))}">${t('f_fcr')}</th><th title="${esc(t('help_adg'))}">${t('f_adg')}</th><th title="${esc(t('help_epef'))}">${t('f_epef')}</th><th>${t('f_status')}</th></tr>`+
+  cs.map(c=>`<tr style="cursor:pointer" data-a="flock" data-id="${c.f.id}"><td><b>${esc(c.f.code)}</b> ${c.site.is_test?'<span class="tag test">TEST</span>':''}</td><td>${esc(c.site.name)} / ${esc(c.house.name)}</td><td>${c.age}</td><td>${nf(c.live)}</td><td>${nf(c.mortPct,2)}</td><td>${nf(c.feed)}</td><td>${nf(c.w)}</td><td>${nf(c.fcr,2)}</td><td>${nf(c.adg,1)}</td><td>${nf(c.epef,0)}</td><td><span class="tag ${c.f.status==='open'?'ok':''}">${t(c.f.status==='open'?'f_open':'f_closed')}</span></td></tr>`).join('')+'</table></div>'}
+function vFlocks(){const cs=S.data.flocks.map(calc);return `<div class="bar"><h2 style="flex:1;margin:0">${t('n_flocks')}</h2>${canW()?`<button class="btn" data-a="m_flock">${t('add_flock')}</button>`:''}</div><div class="card">${cs.length?flockTable(cs):t('nodata')}</div>`}
+function vFlock(){const f=S.data.flocks.find(x=>x.id===S.flock);if(!f){S.route='flocks';return vFlocks()}
+  const c=calc(f);
+  return `<div class="bar"><button class="btn ghost" style="color:#0b5cab" data-a="go" data-r="flocks">← ${t('back')}</button><h2 style="margin:0;flex:1">${esc(f.code)} ${c.site.is_test?'<span class="tag test">TEST</span>':''} <small class="muted">${esc(c.site.name)} / ${esc(c.house.name)}${f.breed?' · '+esc(f.breed):''}</small></h2>
+  ${canW()?`<button class="btn" data-a="m_rec" data-id="${f.id}">${t('add_rec')}</button>`:''} ${canW()&&f.status==='open'?`<button class="btn gold" data-a="m_close" data-id="${f.id}">${t('close_flock')}</button>`:''} <button class="btn ghost" style="color:#0b5cab" data-a="csv" data-id="${f.id}">${t('export')}</button></div>
+  <div class="grid k">${kpi(t('f_age'),c.age,'',t('u_day'))}${kpi(t('f_live'),nf(c.live),nf(c.livab,1)+'% '+t('f_livab'),t('u_birds'))}${kpi(t('f_mort'),nf(c.mortPct,2)+'%',nf(c.dead)+' + '+nf(c.culls)+' '+t('r_cull'))}${kpi(t('f_w'),nf(c.w),c.wAge!=null?t('f_age')+' '+c.wAge:t('s_nodata'),t('u_g'))}${kpi(t('f_fcr'),nf(c.fcr,2),t('s_fcrdef'))}${kpi(t('f_adg'),nf(c.adg,1),'',t('u_gd'))}${kpi(t('f_epef'),nf(c.epef,0))}${kpi(t('f_feed'),nf(c.feed),c.feed?nf(c.feed/f.placed_count*1000,0)+' '+t('u_g')+'/'+t('u_birds'):'')}${kpi(t('k_cost'),c.cost!=null?nf(c.cost,0):'—',c.cost!=null?f.currency+' · '+t('s_costnote'):t('s_noprice'))}${kpi(t('k_cpk'),c.cpk!=null?nf(c.cpk,2):'—',c.cpk!=null?f.currency:'')}</div>
+  <div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('c_wt')}</h3>${chart(c.recs.filter(r=>r.avg_weight_g!=null).map(r=>[dayDiff(f.placed_on,r.rec_date),Number(r.avg_weight_g)]),{xl:t('c_day')})}</div>
+  <div class="card"><h3>${t('c_mort')}</h3>${chart(c.recs.map(r=>[dayDiff(f.placed_on,r.rec_date),r.mortality]),{bars:true,color:'#c0392b',xl:t('c_day')})}</div>
+  <div class="card"><h3>${t('c_feed')}</h3>${chart(c.recs.map(r=>[dayDiff(f.placed_on,r.rec_date),Number(r.feed_kg)]),{bars:true,color:'#c9a227',xl:t('c_day')})}</div>
+  <div class="card"><h3>🌾 ${t('feedlink')}</h3><p class="muted">${t('feedmill_note')}</p><a class="btn gold" style="text-decoration:none;display:inline-block" href="${CFG.FEED}" target="_blank" rel="noopener">${t('feedlink')}</a><p class="muted" style="font-size:12px;margin-top:12px">${t('help_fcr')}<br>${t('help_adg')}<br>${t('help_epef')}</p></div></div>
+  <div class="card" style="margin-top:12px"><h3>${t('records')}</h3>${c.recs.length?`<div class="tw"><table><tr><th>${t('r_date')}</th><th>${t('f_age')}</th><th>${t('r_mort')}</th><th>${t('r_cull')}</th><th>${t('r_feed')}</th><th>${t('r_water')}</th><th>${t('r_wt')}</th><th>${t('r_temp')}</th><th>${t('r_notes')}</th><th></th></tr>`+[...c.recs].reverse().map(r=>`<tr><td>${r.rec_date}</td><td>${dayDiff(f.placed_on,r.rec_date)}</td><td>${r.mortality}</td><td>${r.culls}</td><td>${nf(r.feed_kg,1)}</td><td>${nf(r.water_l,0)}</td><td>${nf(r.avg_weight_g,0)}</td><td>${nf(r.temp_c,1)}</td><td>${esc(r.notes||'')}</td><td>${canW()?`<button class="btn sm" data-a="m_rec" data-id="${f.id}" data-d="${r.rec_date}">${t('edit')}</button>`:''} ${S.role==='admin'?`<button class="btn sm red" data-a="delrec" data-id="${r.id}">${t('del')}</button>`:''}</td></tr>`).join('')+'</table></div>':t('norec')}</div>`}
+function vSites(){const d=S.data;return `<div class="bar"><h2 style="flex:1;margin:0">${t('n_sites')}</h2>${canW()?`<button class="btn" data-a="m_site">${t('add_site')}</button> <button class="btn ghost" style="color:#0b5cab" data-a="m_house">${t('add_house')}</button>`:''}${S.role==='admin'&&d.sites.some(s=>s.is_test)?` <button class="btn red sm" data-a="deltest">${t('del_test')}</button>`:''}</div>`+
+  (d.sites.length?d.sites.map(s=>`<div class="card" style="margin-bottom:10px"><h3>${esc(s.name)} <span class="tag">${t('kind_'+s.kind)}</span> ${s.is_test?'<span class="tag test">TEST</span>':''} <span class="muted">${esc(s.location||'')}</span> ${S.role==='admin'?`<button class="btn sm red" data-a="delsite" data-id="${s.id}">${t('del')}</button>`:''}</h3>`+
+   (d.houses.filter(h=>h.site_id===s.id).map(h=>`<div class="muted">• ${esc(h.name)} — ${nf(h.capacity)} ${t('u_birds')}${h.area_m2?' · '+nf(h.area_m2)+' m²':''} ${S.role==='admin'?`<button class="btn sm red" data-a="delhouse" data-id="${h.id}">${t('del')}</button>`:''}</div>`).join('')||'')+'</div>').join(''):`<div class="card">${t('nodata')}</div>`)}
+function vMods(){
+  const L=[[1,'live'],[2,'live'],[3,'live'],[4,'live'],[5,'part']];for(let i=6;i<=20;i++)L.push([i,i===10||i===12||i===13?'plan':'plan']);
+  return `<div class="hero"><h2 style="margin:0 0 6px">${t('m_title')}</h2><div>${t('m_desc')}</div></div><div class="grid two">`+L.map(([i,s])=>`<div class="card mod ${s==='live'?'live':s==='part'?'part':''}"><b>${i}. ${t('mod'+i)}</b><div style="margin-top:5px"><span class="tag ${s==='live'?'ok':s==='part'?'wr':''}">${t(s==='live'?'m_live':s==='part'?'m_part':'m_plan')}</span>${i===5?` <a href="${CFG.FEED}" target="_blank" rel="noopener">↗</a>`:''}</div></div>`).join('')+'</div>'}
+function vUsers(){return `<div class="card"><h3>${t('n_users')}</h3><p class="muted">${t('u_note')}</p><div class="tw"><table><tr><th>${t('u_email')}</th><th>${t('u_name')}</th><th>${t('u_role')}</th><th></th></tr>`+S.data.members.map(m=>`<tr><td>${esc(m.email)}</td><td>${esc(m.name||'')}</td><td>${t('role_'+m.role)}</td><td><button class="btn sm red" data-a="delmember" data-id="${esc(m.email)}">${t('del')}</button></td></tr>`).join('')+`</table></div><div class="bar"><button class="btn" data-a="m_member">${t('u_add')}</button></div></div>`}
+function vSet(){const L=LIM();return `<div class="card" style="max-width:520px"><h3>${t('set_t')}</h3><label>${t('set_dm')}</label><input id="s_dm" type="number" step="0.05" value="${L.dm}"><label>${t('set_cm')}</label><input id="s_cm" type="number" step="0.5" value="${L.cm}"><p class="muted">${t('set_note')}</p><button class="btn" data-a="saveset">${t('save')}</button></div>`}
+let AUD=[];
+function vAudit(){return `<div class="card"><h3>${t('au_t')}</h3><div class="tw"><table><tr><th>${t('au_time')}</th><th>${t('au_user')}</th><th>${t('au_act')}</th><th>${t('au_tbl')}</th></tr>`+AUD.map(a=>`<tr><td>${new Date(a.at).toLocaleString('en-GB')}</td><td>${esc(a.user_email||'')}</td><td>${a.action}</td><td>${a.tbl}</td></tr>`).join('')+'</table></div></div>'}
+const canW=()=>S.role==='admin'||S.role==='manager';
+/* ---------- forms ---------- */
+function fld(f){const v=f.v==null?'':f.v;
+  if(f.type==='select')return `<label>${f.l}</label><select id="f_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  if(f.type==='check')return `<label><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${f.l}</label>`;
+  return `<label>${f.l}</label><input id="f_${f.k}" type="${f.type||'text'}" ${f.step?'step="'+f.step+'"':''} value="${esc(v)}">`}
+function form(title,fields,onsave,note){S.modal={title,fields,onsave,note};draw()}
+function readForm(fields){const o={};for(const f of fields){const e=document.getElementById('f_'+f.k);let v=f.type==='check'?e.checked:e.value.trim();if(f.type==='number')v=v===''?null:Number(v);else if(v===''&&f.type!=='check')v=null;if(f.req&&(v===null||v===''))throw new Error(f.l);o[f.k]=v}return o}
+const houseOpts=()=>S.data.houses.map(h=>[h.id,(S.data.sites.find(s=>s.id===h.site_id)||{}).name+' / '+h.name]);
+const flockOpts=()=>S.data.flocks.filter(f=>f.status==='open').map(f=>[f.id,f.code]);
+async function ins(tbl,o,up){await api(tbl+(up?'?on_conflict='+up:''),{method:'POST',body:o,prefer:up?'resolution=merge-duplicates,return=minimal':'return=minimal'});await load()}
+async function del(tbl,col,id){if(!confirm(t('sure')))return;await api(tbl+'?'+col+'=eq.'+encodeURIComponent(id),{method:'DELETE'});await load()}
+const ACT={
+ go:e=>{S.route=e.dataset.r;if(S.route==='audit')loadAudit();draw()},
+ flock:e=>{S.flock=e.dataset.id;S.route='flock';draw();scrollTo(0,0)},
+ pick:e=>{S.flock=e.value;draw()},
+ m_site:()=>form(t('add_site'),[{k:'name',l:t('site_name'),req:1},{k:'kind',l:t('site_kind'),type:'select',o:['broiler_farm','parent_farm','layer_farm','hatchery','feed_mill','slaughterhouse','processing','cold_store','other'].map(k=>[k,t('kind_'+k)])},{k:'location',l:t('site_loc')},{k:'is_test',l:t('site_test'),type:'check'}],o=>ins('poultry_sites',o)),
+ m_house:()=>{if(!S.data.sites.length)return alert(t('nodata'));form(t('add_house'),[{k:'site_id',l:t('h_site'),type:'select',o:S.data.sites.map(s=>[s.id,s.name])},{k:'name',l:t('h_name'),req:1},{k:'capacity',l:t('h_cap'),type:'number'},{k:'area_m2',l:t('h_area'),type:'number'}],o=>ins('poultry_houses',o))},
+ m_flock:()=>{if(!S.data.houses.length)return alert(t('nodata'));form(t('add_flock'),[{k:'house_id',l:t('fl_house'),type:'select',o:houseOpts()},{k:'code',l:t('fl_code'),req:1},{k:'breed',l:t('fl_breed')},{k:'placed_on',l:t('fl_date'),type:'date',v:today(),req:1},{k:'placed_count',l:t('fl_count'),type:'number',req:1},{k:'chick_weight_g',l:t('fl_cw'),type:'number',v:42},{k:'chick_price',l:t('fl_cp'),type:'number',step:'any'},{k:'feed_price_per_kg',l:t('fl_fp'),type:'number',step:'any'},{k:'currency',l:t('fl_cur'),v:'EGP'},{k:'notes',l:t('fl_notes')}],o=>ins('poultry_flocks',o))},
+ m_rec:e=>{const fid=e.dataset.id||S.flock;const d=e.dataset.d||today();const ex=S.data.daily.find(r=>r.flock_id===fid&&r.rec_date===d)||{};
+  if(!fid&&!flockOpts().length)return alert(t('nodata'));
+  form(t('add_rec'),[{k:'flock_id',l:t('r_flock'),type:'select',o:S.data.flocks.map(f=>[f.id,f.code]),v:fid||(flockOpts()[0]||[])[0]},{k:'rec_date',l:t('r_date'),type:'date',v:d,req:1},{k:'mortality',l:t('r_mort'),type:'number',v:ex.mortality??0},{k:'culls',l:t('r_cull'),type:'number',v:ex.culls??0},{k:'feed_kg',l:t('r_feed'),type:'number',step:'any',v:ex.feed_kg??0},{k:'water_l',l:t('r_water'),type:'number',step:'any',v:ex.water_l},{k:'avg_weight_g',l:t('r_wt'),type:'number',step:'any',v:ex.avg_weight_g},{k:'temp_c',l:t('r_temp'),type:'number',step:'any',v:ex.temp_c},{k:'notes',l:t('r_notes'),v:ex.notes}],o=>{o.mortality=o.mortality||0;o.culls=o.culls||0;o.feed_kg=o.feed_kg||0;return ins('poultry_daily',o,'flock_id,rec_date')},t('r_over'))},
+ m_close:e=>form(t('close_flock'),[{k:'closed_on',l:t('closed_on'),type:'date',v:today(),req:1}],async o=>{await api('poultry_flocks?id=eq.'+e.dataset.id,{method:'PATCH',body:{status:'closed',closed_on:o.closed_on}});await load()}),
+ m_member:()=>form(t('u_add'),[{k:'email',l:t('u_email'),type:'email',req:1},{k:'name',l:t('u_name')},{k:'role',l:t('u_role'),type:'select',o:['viewer','manager','admin'].map(r=>[r,t('role_'+r)])}],o=>{o.email=o.email.toLowerCase();return ins('poultry_members',o)}),
+ delrec:e=>del('poultry_daily','id',e.dataset.id),delsite:e=>del('poultry_sites','id',e.dataset.id),delhouse:e=>del('poultry_houses','id',e.dataset.id),delmember:e=>del('poultry_members','email',e.dataset.id),
+ deltest:()=>del('poultry_sites','is_test','true'),
+ saveset:()=>{LS.setItem('pl_dm',document.getElementById('s_dm').value);LS.setItem('pl_cm',document.getElementById('s_cm').value);alert(t('saved'))},
+ csv:e=>{const c=calc(S.data.flocks.find(f=>f.id===e.dataset.id));const rows=[['date','age_days','mortality','culls','feed_kg','water_l','avg_weight_g','temp_c','notes']].concat(c.recs.map(r=>[r.rec_date,dayDiff(c.f.placed_on,r.rec_date),r.mortality,r.culls,r.feed_kg,r.water_l??'',r.avg_weight_g??'',r.temp_c??'',(r.notes||'').replace(/"/g,'""')]));
+  const b=new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+x+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c.f.code+'.csv';a.click()},
+ lang:()=>{LANG=LANG==='ar'?'en':'ar';LS.setItem('suite_lang',LANG);draw()},
+ signin:()=>{location.href=CFG.URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)},
+ signout:()=>{LS.removeItem(SK);location.reload()},
+ msave:async()=>{try{const o=readForm(S.modal.fields);const fn=S.modal.onsave;S.modal=null;await fn(o)}catch(e){alert(t('err')+e.message);draw()}},
+ mcancel:()=>{S.modal=null;draw()}};
+async function loadAudit(){try{AUD=await api('poultry_audit?select=*&order=at.desc&limit=200');draw()}catch(e){}}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el||el.tagName==='SELECT')return;const f=ACT[el.dataset.a];if(f){try{await f(el)}catch(x){alert(t('err')+x.message)}}});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.a==='pick')ACT.pick(e.target)});
+function draw(){
+  const ar=LANG==='ar';document.documentElement.lang=LANG;document.documentElement.dir=ar?'rtl':'ltr';document.title=t('app');
+  const open=S.modal&&document.activeElement&&S.modal.drawn;
+  let h=`<header><span style="font-size:26px">🐔</span><h1>${t('app')}<div style="font-size:12px;font-weight:400;opacity:.85">${t('sub')}</div></h1><button class="btn ghost" data-a="lang">${t('lang')}</button>${S.user?`<span style="font-size:13px">${esc(S.user.email)} · ${S.role?t('role_'+S.role):''}</span><button class="btn ghost" data-a="signout">${t('signout')}</button>`:''}</header>`;
+  if(!S.user){h+=`<main><div class="center card"><div style="font-size:56px">🐔</div><h2>${t('welcome')}</h2><p class="muted">${t('welcome2')}</p>${S.busy?t('loading'):`<button class="btn gold" data-a="signin">${t('signin')}</button>`}</div></main>`}
+  else if(!S.role){h+=`<main><div class="center card"><h2>${t('noaccess')}</h2><p>${t('noaccess2')}</p><b>${esc(S.user.email)}</b></div></main>`}
+  else if(S.busy&&!S.data){h+=`<main><div class="center">${t('loading')}</div></main>`}
+  else if(S.err){h+=`<main><div class="center card">${t('loaderr')}<br><small>${esc(S.err)}</small></div></main>`}
+  else{
+    const tabs=[['dash','n_dash'],['flocks','n_flocks'],['sites','n_sites'],['mods','n_mods']];if(S.role==='admin')tabs.push(['users','n_users'],['audit','n_audit']);tabs.push(['set','n_set']);
+    h+=`<nav>${tabs.map(([r,k])=>`<a class="${S.route===r||(r==='flocks'&&S.route==='flock')?'on':''}" data-a="go" data-r="${r}">${t(k)}</a>`).join('')}${canW()?`<span style="flex:1"></span><a class="on" style="background:var(--gold);color:#222" data-a="m_rec">＋ ${t('add_rec')}</a>`:''}</nav><main>`;
+    h+=({dash:vDash,flocks:vFlocks,flock:vFlock,sites:vSites,mods:vMods,users:vUsers,audit:vAudit,set:vSet}[S.route]||vDash)();h+='</main>'}
+  if(S.modal){h+=`<div class="modal"><div class="box"><h2>${esc(S.modal.title)}</h2>${S.modal.fields.map(fld).join('')}${S.modal.note?`<p class="muted" style="font-size:12px">${esc(S.modal.note)}</p>`:''}<div class="bar" style="margin-top:14px"><button class="btn" data-a="msave">${t('save')}</button><button class="btn ghost" style="color:#0b5cab" data-a="mcancel">${t('cancel')}</button></div></div></div>`}
+  document.getElementById('app').innerHTML=h}
+init();draw();
+</script></body></html>
