@@ -95,6 +95,47 @@ role:'الدور',err:'خطأ: ',saved:'تم الحفظ',
 help_fcr:'معامل التحويل = العلف الكلي حتى تاريخ آخر وزن ÷ (الطيور الحية × متوسط الوزن). لا يشمل وزن الطيور النافقة.',
 help_adg:'الزيادة اليومية = (متوسط الوزن − وزن الكتكوت عند الاستلام) ÷ العمر بالأيام.',help_epef:'EPEF = نسبة الحياة ٪ × متوسط الوزن (كجم) × 100 ÷ (معامل التحويل × العمر بالأيام).'
 }};
+Object.assign(D.en,{
+n_stock:'Stock & feed mill',n_vet:'Veterinary',n_sales:'Sales & slaughter',n_fin:'Finance',
+mat_add:'Add material',mat_name:'Material name',mat_kind:'Type',mat_unit:'Unit',kind_raw:'Raw material',kind_feed:'Finished feed',kind_medicine:'Medicine / vaccine',kind_other:'Other',
+st_purchase:'Record purchase',st_adjust:'Stock adjustment',st_batch:'Feed production batch',st_date:'Date',st_qty:'Quantity',st_cost:'Unit cost',st_partner:'Supplier',st_mat:'Material',st_bal:'Balance',st_avg:'Average cost',st_val:'Value',st_moves:'Stock movements',st_type:'Movement',
+mv_purchase:'Purchase',mv_production_in:'Used in production',mv_production_out:'Produced',mv_issue_flock:'Fed to flock',mv_adjust:'Adjustment',
+st_note:'Average cost = weighted average of purchases and production. Feed given to a flock is deducted when a daily record names the feed used.',
+st_out:'Output feed',st_outq:'Output quantity (kg)',st_in:'Input {0}: material',st_inq:'Input {0}: quantity',st_over:'Input exceeds stock for: {0}. Save anyway?',st_nomat:'Add materials first.',st_bnote:'Cost of the output = cost of the inputs ÷ output quantity. Formulas come from Feed Formulation Intelligence.',
+r_feedmat:'Feed used (from stock, optional)',r_nofeed:'— not tracked in stock —',
+k_stockval:'Stock value',k_sales:'Sales to date',k_recv:'Receivables',k_cover:'Feed cover',k_vetdue:'Vet items due',u_days:'days',
+a_vetdue:'Vet item due or overdue: {0} {1} for flock {2} ({3})',a_wd:'Withdrawal period active for flock {0} until {1}. Do not sell or slaughter before then.',a_cover:'Feed stock covers about {0} days at the recent feed rate of the open flocks',
+v_add:'Add vet record',v_kind:'Type',v_prod:'Product / description',v_status:'Status',v_planned:'Planned',v_done:'Done',v_wd:'Withdrawal period (days)',v_cost:'Cost',v_done_btn:'Mark done',v_title:'Vaccinations and treatments',kind_vaccination:'Vaccination',kind_treatment:'Treatment',kind_vet_visit:'Vet visit',kind_lab:'Lab test',v_until:'Withdrawal until',
+s_add:'Record sale',s_kind:'Sale type',s_birds:'Birds',s_wkg:'Weight (kg)',s_price:'Price per kg',s_paid:'Amount paid',s_cust:'Customer',s_total:'Total',s_due:'Balance due',sk_live:'Live birds',sk_carcass:'Carcass',sk_product:'Processed product',s_title:'Sales',
+sl_add:'Record slaughter',sl_title:'Slaughter and yield',sl_in:'Birds slaughtered',sl_live:'Live weight in (kg)',sl_out:'Carcass weight out (kg)',sl_cond:'Condemned birds',sl_yield:'Dressing yield',
+p_add:'Add customer or supplier',p_title:'Customers and suppliers',p_kind:'Type',pk_supplier:'Supplier',pk_customer:'Customer',pk_both:'Both',p_phone:'Phone',
+fin_title:'Profit by flock',fin_rev:'Revenue',fin_chick:'Chicks',fin_feed:'Feed',fin_vet:'Vet',fin_exp:'Other expenses',fin_cost:'Total cost',fin_profit:'Profit to date',fin_per:'Profit per bird placed',fin_add:'Add expense',fin_cat:'Category',fin_amt:'Amount',fin_note:'Profit to date = sales of the flock minus chicks, feed, vet and expenses charged to the flock. Overheads not charged to a flock are listed below. Open flocks show a partial result.',fin_over:'Unallocated expenses',fin_recv:'Customers owing',fin_cur:'Currency',
+cat_labor:'Labor',cat_electricity:'Electricity',cat_fuel:'Fuel',cat_water:'Water',cat_maintenance:'Maintenance',cat_transport:'Transport',cat_rent:'Rent',cat_other:'Other',
+f_none:'— none —',nof:'Add a flock first.',
+mod_live2:'Live now',
+help_sold:'Birds sold live or sent to slaughter are removed from the live count. FCR then uses live weight plus weight sold.'
+});
+Object.assign(D.ar,{
+n_stock:'المخزون ومصنع الأعلاف',n_vet:'الطب البيطري',n_sales:'المبيعات والمجزر',n_fin:'المالية',
+mat_add:'إضافة صنف',mat_name:'اسم الصنف',mat_kind:'النوع',mat_unit:'الوحدة',kind_raw:'مادة خام',kind_feed:'علف جاهز',kind_medicine:'دواء / لقاح',kind_other:'أخرى',
+st_purchase:'تسجيل شراء',st_adjust:'تسوية مخزون',st_batch:'دفعة إنتاج علف',st_date:'التاريخ',st_qty:'الكمية',st_cost:'تكلفة الوحدة',st_partner:'المورد',st_mat:'الصنف',st_bal:'الرصيد',st_avg:'متوسط التكلفة',st_val:'القيمة',st_moves:'حركة المخزون',st_type:'الحركة',
+mv_purchase:'شراء',mv_production_in:'مستخدم في الإنتاج',mv_production_out:'منتج',mv_issue_flock:'علف لقطيع',mv_adjust:'تسوية',
+st_note:'متوسط التكلفة = المتوسط المرجّح للمشتريات والإنتاج. العلف المصروف للقطيع يُخصم عندما يحدد السجل اليومي نوع العلف المستخدم.',
+st_out:'العلف الناتج',st_outq:'كمية الناتج (كجم)',st_in:'مدخل {0}: الصنف',st_inq:'مدخل {0}: الكمية',st_over:'المدخلات تتجاوز المخزون للصنف: {0}. هل تحفظ رغم ذلك؟',st_nomat:'أضف الأصناف أولاً.',st_bnote:'تكلفة الناتج = تكلفة المدخلات ÷ كمية الناتج. التركيبات تأتي من تطبيق تركيب الأعلاف.',
+r_feedmat:'العلف المستخدم (من المخزون، اختياري)',r_nofeed:'— غير مرتبط بالمخزون —',
+k_stockval:'قيمة المخزون',k_sales:'المبيعات حتى الآن',k_recv:'مستحقات العملاء',k_cover:'تغطية العلف',k_vetdue:'بنود بيطرية مستحقة',u_days:'يوم',
+a_vetdue:'بند بيطري مستحق أو متأخر: {0} {1} للقطيع {2} ({3})',a_wd:'فترة السحب سارية للقطيع {0} حتى {1}. لا تبع ولا تذبح قبل ذلك.',a_cover:'مخزون العلف يكفي نحو {0} يوم بمعدل الاستهلاك الأخير للقطعان المفتوحة',
+v_add:'إضافة سجل بيطري',v_kind:'النوع',v_prod:'المنتج / الوصف',v_status:'الحالة',v_planned:'مخطط',v_done:'تم',v_wd:'فترة السحب (أيام)',v_cost:'التكلفة',v_done_btn:'تم التنفيذ',v_title:'التحصينات والعلاجات',kind_vaccination:'تحصين',kind_treatment:'علاج',kind_vet_visit:'زيارة بيطرية',kind_lab:'تحليل معملي',v_until:'السحب حتى',
+s_add:'تسجيل بيع',s_kind:'نوع البيع',s_birds:'الطيور',s_wkg:'الوزن (كجم)',s_price:'السعر للكجم',s_paid:'المبلغ المدفوع',s_cust:'العميل',s_total:'الإجمالي',s_due:'المتبقي',sk_live:'طيور حية',sk_carcass:'ذبائح',sk_product:'منتج مصنّع',s_title:'المبيعات',
+sl_add:'تسجيل ذبح',sl_title:'الذبح ونسبة التصافي',sl_in:'الطيور المذبوحة',sl_live:'الوزن الحي الداخل (كجم)',sl_out:'وزن الذبائح الخارج (كجم)',sl_cond:'طيور مستبعدة',sl_yield:'نسبة التصافي',
+p_add:'إضافة عميل أو مورد',p_title:'العملاء والموردون',p_kind:'النوع',pk_supplier:'مورد',pk_customer:'عميل',pk_both:'الاثنان',p_phone:'الهاتف',
+fin_title:'الربح حسب القطيع',fin_rev:'الإيراد',fin_chick:'الكتاكيت',fin_feed:'العلف',fin_vet:'البيطري',fin_exp:'مصروفات أخرى',fin_cost:'إجمالي التكلفة',fin_profit:'الربح حتى الآن',fin_per:'الربح لكل طائر مستلم',fin_add:'إضافة مصروف',fin_cat:'البند',fin_amt:'المبلغ',fin_note:'الربح حتى الآن = مبيعات القطيع ناقص الكتاكيت والعلف والبيطري والمصروفات المحمّلة عليه. المصروفات العامة غير المحمّلة على قطيع مذكورة أدناه. القطعان المفتوحة تعرض نتيجة جزئية.',fin_over:'مصروفات غير محمّلة',fin_recv:'عملاء عليهم مبالغ',fin_cur:'العملة',
+cat_labor:'عمالة',cat_electricity:'كهرباء',cat_fuel:'وقود',cat_water:'مياه',cat_maintenance:'صيانة',cat_transport:'نقل',cat_rent:'إيجار',cat_other:'أخرى',
+f_none:'— لا يوجد —',nof:'أضف قطيعاً أولاً.',
+mod_live2:'تعمل الآن',
+help_sold:'الطيور المباعة حية أو المرسلة للذبح تُخصم من العدد الحي، ويستخدم معامل التحويل الوزن الحي والوزن المباع.'
+});
+D.en.m_basic='Basic version live';D.ar.m_basic='نسخة أساسية تعمل';
 const SK='pl_sb_session',LS=localStorage;
 let LANG=LS.getItem('suite_lang')==='ar'?'ar':'en';
 const t=(k,...a)=>{let s=(D[LANG][k]!==undefined?D[LANG][k]:k);a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -115,8 +156,8 @@ async function all(tbl,order){let out=[],i=0;for(;;){const p=await api(tbl+'?sel
 async function load(){
   S.busy=true;draw();
   try{
-    const [sites,houses,flocks,daily]=await Promise.all([all('poultry_sites','created_at'),all('poultry_houses','created_at'),all('poultry_flocks','placed_on.desc'),all('poultry_daily','rec_date')]);
-    S.data={sites,houses,flocks,daily,members:[],audit:[]};
+    const [sites,houses,flocks,daily,partners,materials,moves,batches,vet,sales,slaughter,expenses]=await Promise.all([all('poultry_sites','created_at'),all('poultry_houses','created_at'),all('poultry_flocks','placed_on.desc'),all('poultry_daily','rec_date'),all('poultry_partners','name'),all('poultry_materials','name'),all('poultry_stock_moves','move_date.desc'),all('poultry_batches','batch_date.desc'),all('poultry_vet','rec_date.desc'),all('poultry_sales','sale_date.desc'),all('poultry_slaughter','slaughter_date.desc'),all('poultry_expenses','exp_date.desc')]);
+    S.data={sites,houses,flocks,daily,partners,materials,moves,batches,vet,sales,slaughter,expenses,members:[],audit:[]};
     if(S.role==='admin'){S.data.members=await all('poultry_members','email')}
     S.err=null;
   }catch(e){S.err=e.message}
@@ -134,24 +175,36 @@ async function init(){
   }catch(e){LS.removeItem(SK);sess=null;S.user=null;S.busy=false;draw()}}
 /* ---------- calculations ---------- */
 function calc(f){
-  const recs=S.data.daily.filter(d=>d.flock_id===f.id).sort((a,b)=>a.rec_date<b.rec_date?-1:1);
+  const dd=S.data;
+  const recs=dd.daily.filter(d=>d.flock_id===f.id).sort((a,b)=>a.rec_date<b.rec_date?-1:1);
+  const sales=dd.sales.filter(s=>s.flock_id===f.id),sl=dd.slaughter.filter(s=>s.flock_id===f.id),vets=dd.vet.filter(v=>v.flock_id===f.id&&v.status==='done'),exps=dd.expenses.filter(x=>x.flock_id===f.id);
   const dead=recs.reduce((s,r)=>s+r.mortality,0),culls=recs.reduce((s,r)=>s+r.culls,0),feed=recs.reduce((s,r)=>s+Number(r.feed_kg),0);
-  const live=f.placed_count-dead-culls;const last=recs[recs.length-1];
+  const exitB=(d)=>sales.filter(s=>s.kind==='live'&&(!d||s.sale_date<=d)).reduce((a,s)=>a+s.birds,0)+sl.filter(s=>!d||s.slaughter_date<=d).reduce((a,s)=>a+s.birds_in,0);
+  const exitKg=(d)=>sales.filter(s=>s.kind==='live'&&(!d||s.sale_date<=d)).reduce((a,s)=>a+Number(s.weight_kg),0)+sl.filter(s=>!d||s.slaughter_date<=d).reduce((a,s)=>a+Number(s.live_kg_in),0);
+  const sold=exitB(),live=f.placed_count-dead-culls-sold;const last=recs[recs.length-1];
   const wr=[...recs].reverse().find(r=>r.avg_weight_g!=null);
+  const lastEvt=[...recs.map(r=>r.rec_date),...sales.map(s=>s.sale_date),...sl.map(s=>s.slaughter_date)].sort().pop();
   const end=f.status==='closed'&&f.closed_on?f.closed_on:today();
   const age=Math.max(0,dayDiff(f.placed_on,end));
   let w=null,fcr=null,adg=null,epef=null,wAge=null;
   if(wr){w=Number(wr.avg_weight_g);wAge=dayDiff(f.placed_on,wr.rec_date);
     const upto=recs.filter(r=>r.rec_date<=wr.rec_date);
-    const liveW=f.placed_count-upto.reduce((s,r)=>s+r.mortality+r.culls,0);
+    const liveW=f.placed_count-upto.reduce((s,r)=>s+r.mortality+r.culls,0)-exitB(wr.rec_date);
     const feedW=upto.reduce((s,r)=>s+Number(r.feed_kg),0);
-    if(liveW>0&&w>0&&feedW>0)fcr=feedW/(liveW*w/1000);
+    const prodKg=liveW*w/1000+exitKg(wr.rec_date);
+    if(prodKg>0&&feedW>0)fcr=feedW/prodKg;
     if(wAge>0)adg=(w-Number(f.chick_weight_g||0))/wAge;
-    if(fcr&&wAge>0)epef=(liveW/f.placed_count*100)*(w/1000)*100/(fcr*wAge)}
-  const cost=(f.chick_price!=null&&f.feed_price_per_kg!=null)?f.placed_count*Number(f.chick_price)+feed*Number(f.feed_price_per_kg):null;
+    if(fcr&&wAge>0)epef=((liveW+exitB(wr.rec_date))/f.placed_count*100)*(w/1000)*100/(fcr*wAge)}
+  let feedCost=0,feedCostKnown=true;
+  recs.forEach(r=>{const mv=dd.moves.find(m=>m.daily_id===r.id);if(mv)feedCost+=-Number(mv.qty)*Number(mv.unit_cost||0);else if(Number(r.feed_kg)>0){if(f.feed_price_per_kg!=null)feedCost+=Number(r.feed_kg)*Number(f.feed_price_per_kg);else feedCostKnown=false}});
+  const chickCost=f.chick_price!=null?f.placed_count*Number(f.chick_price):null;
+  const vetCost=vets.reduce((s,v)=>s+Number(v.cost||0),0),expCost=exps.reduce((s,x)=>s+Number(x.amount),0);
+  const revenue=sales.reduce((s,x)=>s+Number(x.weight_kg)*Number(x.price_per_kg),0);
+  const cost=(chickCost!=null&&feedCostKnown)?chickCost+feedCost+vetCost+expCost:null;
   const liveKg=w!=null?live*w/1000:null;
-  const house=S.data.houses.find(h=>h.id===f.house_id)||{},site=S.data.sites.find(s=>s.id===house.site_id)||{};
-  return{f,recs,dead,culls,feed,live,last,w,wAge,fcr,adg,epef,age,cost,liveKg,cpk:cost!=null&&liveKg?cost/liveKg:null,mortPct:dead/f.placed_count*100,totLossPct:(dead+culls)/f.placed_count*100,livab:live/f.placed_count*100,house,site,today:recs.find(r=>r.rec_date===today())}}
+  const house=dd.houses.find(h=>h.id===f.house_id)||{},site=dd.sites.find(s=>s.id===house.site_id)||{};
+  const wdEnd=vets.filter(v=>v.withdrawal_days>0).map(v=>{const d=new Date(v.rec_date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+Number(v.withdrawal_days));return d.toISOString().slice(0,10)}).sort().pop();
+  return{f,recs,dead,culls,feed,sold,live,last,w,wAge,fcr,adg,epef,age,cost,chickCost,feedCost,feedCostKnown,vetCost,expCost,revenue,profit:cost!=null?revenue-cost:null,wdEnd:wdEnd&&wdEnd>=today()?wdEnd:null,liveKg,prodKg:(liveKg||0)+exitKg(),cpk:cost!=null&&((liveKg||0)+exitKg())>0?cost/((liveKg||0)+exitKg()):null,mortPct:dead/f.placed_count*100,totLossPct:(dead+culls)/f.placed_count*100,livab:(live+sold)/f.placed_count*100,house,site,today:recs.find(r=>r.rec_date===today())}}
 const LIM=()=>({dm:Number(LS.getItem('pl_dm')||0.5),cm:Number(LS.getItem('pl_cm')||5)});
 function alerts(cs){const L=LIM(),out=[];
   cs.filter(c=>c.f.status==='open').forEach(c=>{
@@ -182,7 +235,7 @@ function vDash(){
   const ft=op.reduce((s,c)=>s+(c.today?Number(c.today.feed_kg):0),0),fa=op.reduce((s,c)=>s+c.feed,0);
   const priced=op.filter(c=>c.cost!=null),cost=priced.reduce((s,c)=>s+c.cost,0),cur=priced[0]?priced[0].f.currency:'';
   const pk=op.filter(c=>c.cpk!=null),cpk=pk.length&&pk.every(c=>c.f.currency===pk[0].f.currency)?pk.reduce((s,c)=>s+c.cost,0)/pk.reduce((s,c)=>s+c.liveKg,0):null;
-  const al=alerts(cs),test=d.sites.some(s=>s.is_test);
+  const al=alerts(cs).concat(alerts2(cs)),test=d.sites.some(s=>s.is_test);
   const sel=cs.find(c=>c.f.id===S.flock)||op[0]||cs[0];
   return (test?`<div class="alert wr">⚠ ${t('test_banner')}</div>`:'')+`
   <div class="grid k">
@@ -192,7 +245,7 @@ function vDash(){
   ${kpi(t('k_feedtoday'),nf(ft,0),nf(op.filter(c=>c.today).length)+' / '+op.length+' '+t('k_rec'),t('u_kg'))}${kpi(t('k_feedtot'),nf(fa/1000,1),'',t('u_t'))}
   ${kpi(t('k_cost'),priced.length?nf(cost,0):'—',priced.length?cur+' · '+t('s_costnote'):t('s_noprice'))}${kpi(t('k_cpk'),cpk!=null?nf(cpk,2):'—',cpk!=null?pk[0].f.currency:t('s_noprice'))}
   </div>
-  <div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('alerts')}</h3>${al.length?al.map(a=>`<div class="alert ${a[0]}">${esc(a[1])}</div>`).join(''):`<div class="alert ok">${t('noalerts')}</div>`}<div class="muted" style="font-size:12px">${t('a_rules')}</div></div>
+  ${dash2(cs,op)}<div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('alerts')}</h3>${al.length?al.map(a=>`<div class="alert ${a[0]}">${esc(a[1])}</div>`).join(''):`<div class="alert ok">${t('noalerts')}</div>`}<div class="muted" style="font-size:12px">${t('a_rules')}</div></div>
   <div class="card"><h3>${sel?esc(sel.f.code):''} — ${t('c_wt')}</h3>${chart(sel?sel.recs.filter(r=>r.avg_weight_g!=null).map(r=>[dayDiff(sel.f.placed_on,r.rec_date),Number(r.avg_weight_g)]):[],{xl:t('c_day')})}
   <div class="bar"><select data-a="pick">${cs.map(c=>`<option value="${c.f.id}" ${sel&&c.f.id===sel.f.id?'selected':''}>${esc(c.f.code)}</option>`).join('')}</select></div></div></div>
   <div class="card" style="margin-top:12px"><h3>${t('flocks_t')}</h3>${flockTable(cs)}</div>`}
@@ -203,7 +256,7 @@ function vFlock(){const f=S.data.flocks.find(x=>x.id===S.flock);if(!f){S.route='
   const c=calc(f);
   return `<div class="bar"><button class="btn ghost" style="color:#0b5cab" data-a="go" data-r="flocks">← ${t('back')}</button><h2 style="margin:0;flex:1">${esc(f.code)} ${c.site.is_test?'<span class="tag test">TEST</span>':''} <small class="muted">${esc(c.site.name)} / ${esc(c.house.name)}${f.breed?' · '+esc(f.breed):''}</small></h2>
   ${canW()?`<button class="btn" data-a="m_rec" data-id="${f.id}">${t('add_rec')}</button>`:''} ${canW()&&f.status==='open'?`<button class="btn gold" data-a="m_close" data-id="${f.id}">${t('close_flock')}</button>`:''} <button class="btn ghost" style="color:#0b5cab" data-a="csv" data-id="${f.id}">${t('export')}</button></div>
-  <div class="grid k">${kpi(t('f_age'),c.age,'',t('u_day'))}${kpi(t('f_live'),nf(c.live),nf(c.livab,1)+'% '+t('f_livab'),t('u_birds'))}${kpi(t('f_mort'),nf(c.mortPct,2)+'%',nf(c.dead)+' + '+nf(c.culls)+' '+t('r_cull'))}${kpi(t('f_w'),nf(c.w),c.wAge!=null?t('f_age')+' '+c.wAge:t('s_nodata'),t('u_g'))}${kpi(t('f_fcr'),nf(c.fcr,2),t('s_fcrdef'))}${kpi(t('f_adg'),nf(c.adg,1),'',t('u_gd'))}${kpi(t('f_epef'),nf(c.epef,0))}${kpi(t('f_feed'),nf(c.feed),c.feed?nf(c.feed/f.placed_count*1000,0)+' '+t('u_g')+'/'+t('u_birds'):'')}${kpi(t('k_cost'),c.cost!=null?nf(c.cost,0):'—',c.cost!=null?f.currency+' · '+t('s_costnote'):t('s_noprice'))}${kpi(t('k_cpk'),c.cpk!=null?nf(c.cpk,2):'—',c.cpk!=null?f.currency:'')}</div>
+  <div class="grid k">${kpi(t('f_age'),c.age,'',t('u_day'))}${kpi(t('f_live'),nf(c.live),nf(c.livab,1)+'% '+t('f_livab'),t('u_birds'))}${kpi(t('f_mort'),nf(c.mortPct,2)+'%',nf(c.dead)+' + '+nf(c.culls)+' '+t('r_cull'))}${kpi(t('f_w'),nf(c.w),c.wAge!=null?t('f_age')+' '+c.wAge:t('s_nodata'),t('u_g'))}${kpi(t('f_fcr'),nf(c.fcr,2),t('s_fcrdef'))}${kpi(t('f_adg'),nf(c.adg,1),'',t('u_gd'))}${kpi(t('f_epef'),nf(c.epef,0))}${kpi(t('f_feed'),nf(c.feed),c.feed?nf(c.feed/f.placed_count*1000,0)+' '+t('u_g')+'/'+t('u_birds'):'')}${kpi(t('k_cost'),c.cost!=null?nf(c.cost,0):'—',c.cost!=null?f.currency+' · '+t('s_costnote'):t('s_noprice'))}${kpi(t('k_cpk'),c.cpk!=null?nf(c.cpk,2):'—',c.cpk!=null?f.currency:'')}${kpi(t('fin_rev'),nf(c.revenue,0),c.sold?nf(c.sold)+' '+t('u_birds')+' ↗':'')}${kpi(t('fin_profit'),c.profit!=null?nf(c.profit,0):'—',c.profit!=null?f.currency+' · '+(f.status==='open'?t('f_open'):t('f_closed')):t('s_noprice'))}${c.wdEnd?`<div class="card kpi"><div class="l">${t('v_until')}</div><div class="v" style="color:#d98a00">${c.wdEnd}</div></div>`:''}</div>
   <div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('c_wt')}</h3>${chart(c.recs.filter(r=>r.avg_weight_g!=null).map(r=>[dayDiff(f.placed_on,r.rec_date),Number(r.avg_weight_g)]),{xl:t('c_day')})}</div>
   <div class="card"><h3>${t('c_mort')}</h3>${chart(c.recs.map(r=>[dayDiff(f.placed_on,r.rec_date),r.mortality]),{bars:true,color:'#c0392b',xl:t('c_day')})}</div>
   <div class="card"><h3>${t('c_feed')}</h3>${chart(c.recs.map(r=>[dayDiff(f.placed_on,r.rec_date),Number(r.feed_kg)]),{bars:true,color:'#c9a227',xl:t('c_day')})}</div>
@@ -213,8 +266,8 @@ function vSites(){const d=S.data;return `<div class="bar"><h2 style="flex:1;marg
   (d.sites.length?d.sites.map(s=>`<div class="card" style="margin-bottom:10px"><h3>${esc(s.name)} <span class="tag">${t('kind_'+s.kind)}</span> ${s.is_test?'<span class="tag test">TEST</span>':''} <span class="muted">${esc(s.location||'')}</span> ${S.role==='admin'?`<button class="btn sm red" data-a="delsite" data-id="${s.id}">${t('del')}</button>`:''}</h3>`+
    (d.houses.filter(h=>h.site_id===s.id).map(h=>`<div class="muted">• ${esc(h.name)} — ${nf(h.capacity)} ${t('u_birds')}${h.area_m2?' · '+nf(h.area_m2)+' m²':''} ${S.role==='admin'?`<button class="btn sm red" data-a="delhouse" data-id="${h.id}">${t('del')}</button>`:''}</div>`).join('')||'')+'</div>').join(''):`<div class="card">${t('nodata')}</div>`)}
 function vMods(){
-  const L=[[1,'live'],[2,'live'],[3,'live'],[4,'live'],[5,'part']];for(let i=6;i<=20;i++)L.push([i,i===10||i===12||i===13?'plan':'plan']);
-  return `<div class="hero"><h2 style="margin:0 0 6px">${t('m_title')}</h2><div>${t('m_desc')}</div></div><div class="grid two">`+L.map(([i,s])=>`<div class="card mod ${s==='live'?'live':s==='part'?'part':''}"><b>${i}. ${t('mod'+i)}</b><div style="margin-top:5px"><span class="tag ${s==='live'?'ok':s==='part'?'wr':''}">${t(s==='live'?'m_live':s==='part'?'m_part':'m_plan')}</span>${i===5?` <a href="${CFG.FEED}" target="_blank" rel="noopener">↗</a>`:''}</div></div>`).join('')+'</div>'}
+  const L=[[1,'live'],[2,'live'],[3,'live'],[4,'live'],[5,'part']];for(let i=6;i<=20;i++)L.push([i,[6,7,10,11,12,13,15].includes(i)?'basic':'plan']);
+  return `<div class="hero"><h2 style="margin:0 0 6px">${t('m_title')}</h2><div>${t('m_desc')}</div></div><div class="grid two">`+L.map(([i,s])=>`<div class="card mod ${s==='live'?'live':s==='part'?'part':''}"><b>${i}. ${t('mod'+i)}</b><div style="margin-top:5px"><span class="tag ${s==='live'?'ok':s==='part'||s==='basic'?'wr':''}">${t(s==='live'?'m_live':s==='part'?'m_part':s==='basic'?'m_basic':'m_plan')}</span>${i===5?` <a href="${CFG.FEED}" target="_blank" rel="noopener">↗</a>`:''}</div></div>`).join('')+'</div>'}
 function vUsers(){return `<div class="card"><h3>${t('n_users')}</h3><p class="muted">${t('u_note')}</p><div class="tw"><table><tr><th>${t('u_email')}</th><th>${t('u_name')}</th><th>${t('u_role')}</th><th></th></tr>`+S.data.members.map(m=>`<tr><td>${esc(m.email)}</td><td>${esc(m.name||'')}</td><td>${t('role_'+m.role)}</td><td><button class="btn sm red" data-a="delmember" data-id="${esc(m.email)}">${t('del')}</button></td></tr>`).join('')+`</table></div><div class="bar"><button class="btn" data-a="m_member">${t('u_add')}</button></div></div>`}
 function vSet(){const L=LIM();return `<div class="card" style="max-width:520px"><h3>${t('set_t')}</h3><label>${t('set_dm')}</label><input id="s_dm" type="number" step="0.05" value="${L.dm}"><label>${t('set_cm')}</label><input id="s_cm" type="number" step="0.5" value="${L.cm}"><p class="muted">${t('set_note')}</p><button class="btn" data-a="saveset">${t('save')}</button></div>`}
 let AUD=[];
@@ -229,7 +282,8 @@ function form(title,fields,onsave,note){S.modal={title,fields,onsave,note};draw(
 function readForm(fields){const o={};for(const f of fields){const e=document.getElementById('f_'+f.k);let v=f.type==='check'?e.checked:e.value.trim();if(f.type==='number')v=v===''?null:Number(v);else if(v===''&&f.type!=='check')v=null;if(f.req&&(v===null||v===''))throw new Error(f.l);o[f.k]=v}return o}
 const houseOpts=()=>S.data.houses.map(h=>[h.id,(S.data.sites.find(s=>s.id===h.site_id)||{}).name+' / '+h.name]);
 const flockOpts=()=>S.data.flocks.filter(f=>f.status==='open').map(f=>[f.id,f.code]);
-async function ins(tbl,o,up){await api(tbl+(up?'?on_conflict='+up:''),{method:'POST',body:o,prefer:up?'resolution=merge-duplicates,return=minimal':'return=minimal'});await load()}
+async function insR(tbl,o,up){return api(tbl+(up?'?on_conflict='+up:''),{method:'POST',body:o,prefer:(up?'resolution=merge-duplicates,':'')+'return=representation'})}
+async function ins(tbl,o,up){await insR(tbl,o,up);await load()}
 async function del(tbl,col,id){if(!confirm(t('sure')))return;await api(tbl+'?'+col+'=eq.'+encodeURIComponent(id),{method:'DELETE'});await load()}
 const ACT={
  go:e=>{S.route=e.dataset.r;if(S.route==='audit')loadAudit();draw()},
@@ -254,6 +308,98 @@ const ACT={
  msave:async()=>{try{const o=readForm(S.modal.fields);const fn=S.modal.onsave;S.modal=null;await fn(o)}catch(e){alert(t('err')+e.message);draw()}},
  mcancel:()=>{S.modal=null;draw()}};
 async function loadAudit(){try{AUD=await api('poultry_audit?select=*&order=at.desc&limit=200');draw()}catch(e){}}
+/* ---------- stage 2 ---------- */
+const bal=mid=>S.data.moves.filter(m=>m.material_id===mid).reduce((s,m)=>s+Number(m.qty),0);
+const avgCost=mid=>{const p=S.data.moves.filter(m=>m.material_id===mid&&Number(m.qty)>0&&m.unit_cost!=null&&m.kind!=='adjust');const q=p.reduce((s,m)=>s+Number(m.qty),0);return q?p.reduce((s,m)=>s+Number(m.qty)*Number(m.unit_cost),0)/q:null};
+const matName=id=>(S.data.materials.find(m=>m.id===id)||{}).name||'';
+const partName=id=>(S.data.partners.find(m=>m.id===id)||{}).name||'';
+const flockCode=id=>(S.data.flocks.find(m=>m.id===id)||{}).code||'';
+const matOpts=k=>S.data.materials.filter(m=>!k||m.kind===k).map(m=>[m.id,m.name]);
+const partOpts=ks=>[['',t('f_none')]].concat(S.data.partners.filter(p=>ks.includes(p.kind)||p.kind==='both').map(p=>[p.id,p.name]));
+const addDays=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const stockVal=()=>S.data.materials.reduce((s,m)=>{const b=bal(m.id),a=avgCost(m.id);return s+(b>0&&a!=null?b*a:0)},0);
+const saleTot=s=>Number(s.weight_kg)*Number(s.price_per_kg);
+function coverDays(op){
+  const fm=S.data.materials.filter(m=>m.kind==='feed');if(!fm.length)return null;
+  const stock=fm.reduce((s,m)=>s+Math.max(0,bal(m.id)),0);
+  const from=addDays(today(),-3);const days=new Set();let tot=0;
+  op.forEach(c=>c.recs.filter(r=>r.rec_date>=from&&r.rec_date<=today()).forEach(r=>{tot+=Number(r.feed_kg);days.add(r.rec_date)}));
+  if(!days.size||tot<=0)return null;return stock/(tot/days.size)}
+function dash2(cs,op){
+  const d=S.data,rev=d.sales.reduce((s,x)=>s+saleTot(x),0),paid=d.sales.reduce((s,x)=>s+Number(x.paid),0);
+  const cv=coverDays(op),due=d.vet.filter(v=>v.status==='planned'&&v.rec_date<=addDays(today(),3)).length;
+  return `<div class="grid k" style="margin-top:12px">${kpi(t('k_stockval'),d.materials.length?nf(stockVal(),0):'—',d.materials.length?'':t('st_nomat'))}${kpi(t('k_cover'),cv!=null?nf(cv,1):'—','',cv!=null?t('u_days'):'')}${kpi(t('k_sales'),d.sales.length?nf(rev,0):'—',d.sales.length?nf(d.sales.reduce((s,x)=>s+Number(x.weight_kg),0),0)+' '+t('u_kg'):'')}${kpi(t('k_recv'),d.sales.length?nf(rev-paid,0):'—')}${kpi(t('k_vetdue'),nf(due,0))}</div>`}
+function alerts2(cs){const out=[],d=S.data;
+  d.vet.filter(v=>v.status==='planned'&&v.rec_date<=addDays(today(),3)).forEach(v=>out.push([v.rec_date<today()?'er':'wr',t('a_vetdue',t('kind_'+v.kind),v.product||'',flockCode(v.flock_id),v.rec_date)]));
+  cs.filter(c=>c.f.status==='open'&&c.wdEnd).forEach(c=>out.push(['wr',t('a_wd',c.f.code,c.wdEnd)]));
+  const cv=coverDays(cs.filter(c=>c.f.status==='open'));if(cv!=null&&cv<3)out.push(['er',t('a_cover',nf(cv,1))]);return out}
+const tb=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
+const dx=(tbl,id)=>`<button class="btn sm red" data-a="delx" data-t="${tbl}" data-id="${id}">${t('del')}</button>`;
+function vStock(){const d=S.data;
+  const mats=d.materials.map(m=>{const b=bal(m.id),a=avgCost(m.id);return `<tr><td><b>${esc(m.name)}</b></td><td>${t('kind_'+m.kind)}</td><td>${esc(m.unit)}</td><td>${nf(b,1)}</td><td>${nf(a,2)}</td><td>${a!=null?nf(b*a,0):'—'}</td><td>${canW()?dx('poultry_materials',m.id):''}</td></tr>`});
+  const mv=d.moves.slice(0,100).map(m=>`<tr><td>${m.move_date}</td><td>${esc(matName(m.material_id))}</td><td>${t('mv_'+m.kind)}</td><td>${nf(m.qty,1)}</td><td>${nf(m.unit_cost,2)}</td><td>${esc(partName(m.partner_id)||flockCode(m.flock_id))}</td><td>${esc(m.notes||'')}</td></tr>`);
+  return `<div class="bar"><h2 style="flex:1;margin:0">${t('n_stock')}</h2>${canW()?`<button class="btn" data-a="m_mat">${t('mat_add')}</button><button class="btn" data-a="m_purch">${t('st_purchase')}</button><button class="btn gold" data-a="m_batch">${t('st_batch')}</button><button class="btn ghost" style="color:#0b5cab" data-a="m_adj">${t('st_adjust')}</button>`:''}</div>
+  <div class="alert in">${t('st_note')} <a href="${CFG.FEED}" target="_blank" rel="noopener">${t('feedlink')} ↗</a></div>
+  <div class="card">${d.materials.length?tb([t('st_mat'),t('mat_kind'),t('mat_unit'),t('st_bal'),t('st_avg'),t('st_val'),''],mats):t('st_nomat')}</div>
+  <div class="card" style="margin-top:12px"><h3>${t('st_moves')}</h3>${d.moves.length?tb([t('st_date'),t('st_mat'),t('st_type'),t('st_qty'),t('st_cost'),t('st_partner')+' / '+t('r_flock'),t('r_notes')],mv):t('norec')}</div>`}
+function vVet(){const d=S.data;
+  const rows=d.vet.map(v=>`<tr><td>${v.rec_date}</td><td>${esc(flockCode(v.flock_id))}</td><td>${t('kind_'+v.kind)}</td><td>${esc(v.product||'')}</td><td><span class="tag ${v.status==='done'?'ok':'wr'}">${t('v_'+v.status)}</span></td><td>${v.withdrawal_days?addDays(v.rec_date,Number(v.withdrawal_days)):'—'}</td><td>${nf(v.cost,0)}</td><td>${esc(v.notes||'')}</td><td>${canW()?(v.status==='planned'?`<button class="btn sm" data-a="vdone" data-id="${v.id}">${t('v_done_btn')}</button> `:'')+dx('poultry_vet',v.id):''}</td></tr>`);
+  return `<div class="bar"><h2 style="flex:1;margin:0">${t('v_title')}</h2>${canW()?`<button class="btn" data-a="m_vet">${t('v_add')}</button>`:''}</div><div class="card">${d.vet.length?tb([t('r_date'),t('r_flock'),t('v_kind'),t('v_prod'),t('v_status'),t('v_until'),t('v_cost'),t('r_notes'),''],rows):t('norec')}</div>`}
+function vSales(){const d=S.data;
+  const sr=d.sales.map(s=>`<tr><td>${s.sale_date}</td><td>${esc(partName(s.partner_id))}</td><td>${esc(flockCode(s.flock_id))}</td><td>${t('sk_'+s.kind)}</td><td>${nf(s.birds)}</td><td>${nf(s.weight_kg,1)}</td><td>${nf(s.price_per_kg,2)}</td><td>${nf(saleTot(s),0)} ${esc(s.currency||'')}</td><td>${nf(s.paid,0)}</td><td>${nf(saleTot(s)-Number(s.paid),0)}</td><td>${canW()?dx('poultry_sales',s.id):''}</td></tr>`);
+  const sl=d.slaughter.map(s=>`<tr><td>${s.slaughter_date}</td><td>${esc(flockCode(s.flock_id))}</td><td>${nf(s.birds_in)}</td><td>${nf(s.live_kg_in,1)}</td><td>${nf(s.carcass_kg_out,1)}</td><td><b>${nf(s.carcass_kg_out/s.live_kg_in*100,1)}%</b></td><td>${nf(s.condemned_birds)}</td><td>${canW()?dx('poultry_slaughter',s.id):''}</td></tr>`);
+  const pr=d.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${t('pk_'+p.kind)}</td><td>${esc(p.phone||'')}</td><td>${canW()?dx('poultry_partners',p.id):''}</td></tr>`);
+  return `<div class="bar"><h2 style="flex:1;margin:0">${t('n_sales')}</h2>${canW()?`<button class="btn" data-a="m_sale">${t('s_add')}</button><button class="btn gold" data-a="m_slaughter">${t('sl_add')}</button><button class="btn ghost" style="color:#0b5cab" data-a="m_partner">${t('p_add')}</button>`:''}</div>
+  <div class="alert in">${t('help_sold')}</div>
+  <div class="card"><h3>${t('s_title')}</h3>${d.sales.length?tb([t('r_date'),t('s_cust'),t('r_flock'),t('s_kind'),t('s_birds'),t('s_wkg'),t('s_price'),t('s_total'),t('s_paid'),t('s_due'),''],sr):t('norec')}</div>
+  <div class="card" style="margin-top:12px"><h3>${t('sl_title')}</h3>${d.slaughter.length?tb([t('r_date'),t('r_flock'),t('sl_in'),t('sl_live'),t('sl_out'),t('sl_yield'),t('sl_cond'),''],sl):t('norec')}</div>
+  <div class="card" style="margin-top:12px"><h3>${t('p_title')}</h3>${d.partners.length?tb([t('u_name'),t('p_kind'),t('p_phone'),''],pr):t('norec')}</div>`}
+function vFin(){const d=S.data,cs=d.flocks.map(calc);
+  const rows=cs.map(c=>`<tr><td><b>${esc(c.f.code)}</b> ${c.site.is_test?'<span class="tag test">TEST</span>':''}</td><td><span class="tag ${c.f.status==='open'?'ok':''}">${t(c.f.status==='open'?'f_open':'f_closed')}</span></td><td>${nf(c.revenue,0)}</td><td>${nf(c.chickCost,0)}</td><td>${c.feedCostKnown?nf(c.feedCost,0):'—'}</td><td>${nf(c.vetCost,0)}</td><td>${nf(c.expCost,0)}</td><td>${nf(c.cost,0)}</td><td><b style="color:${c.profit==null?'inherit':c.profit>=0?'#1b8a4b':'#c0392b'}">${nf(c.profit,0)}</b></td><td>${c.profit!=null?nf(c.profit/c.f.placed_count,2):'—'}</td><td>${esc(c.f.currency||'')}</td></tr>`);
+  const un=d.expenses.filter(x=>!x.flock_id),unT=un.reduce((s,x)=>s+Number(x.amount),0);
+  const owing={};d.sales.forEach(s=>{const k=partName(s.partner_id)||'—';owing[k]=(owing[k]||0)+saleTot(s)-Number(s.paid)});
+  const ex=d.expenses.slice(0,50).map(x=>`<tr><td>${x.exp_date}</td><td>${t('cat_'+x.category)}</td><td>${esc(flockCode(x.flock_id)||t('f_none'))}</td><td>${nf(x.amount,0)} ${esc(x.currency||'')}</td><td>${esc(x.notes||'')}</td><td>${canW()?dx('poultry_expenses',x.id):''}</td></tr>`);
+  return `<div class="bar"><h2 style="flex:1;margin:0">${t('fin_title')}</h2>${canW()?`<button class="btn" data-a="m_exp">${t('fin_add')}</button>`:''}</div>
+  <div class="alert in">${t('fin_note')}</div>
+  <div class="card">${cs.length?tb([t('f_code'),t('f_status'),t('fin_rev'),t('fin_chick'),t('fin_feed'),t('fin_vet'),t('fin_exp'),t('fin_cost'),t('fin_profit'),t('fin_per'),t('fin_cur')],rows):t('nodata')}</div>
+  <div class="grid two" style="margin-top:12px"><div class="card"><h3>${t('fin_recv')}</h3>${Object.keys(owing).some(k=>owing[k]>0.5)?tb([t('s_cust'),t('s_due')],Object.keys(owing).filter(k=>owing[k]>0.5).map(k=>`<tr><td>${esc(k)}</td><td>${nf(owing[k],0)}</td></tr>`)):t('norec')}</div>
+  <div class="card"><h3>${t('fin_over')}</h3><div class="kpi"><div class="v">${nf(unT,0)}</div></div></div></div>
+  <div class="card" style="margin-top:12px"><h3>${t('fin_exp')}</h3>${d.expenses.length?tb([t('r_date'),t('fin_cat'),t('r_flock'),t('fin_amt'),t('r_notes'),''],ex):t('norec')}</div>`}
+const flOpts=(o)=>[['',t('f_none')]].concat(S.data.flocks.map(f=>[f.id,f.code]));
+Object.assign(ACT,{
+ delx:e=>del(e.dataset.t,'id',e.dataset.id),
+ vdone:async e=>{await api('poultry_vet?id=eq.'+e.dataset.id,{method:'PATCH',body:{status:'done'}});await load()},
+ m_mat:()=>form(t('mat_add'),[{k:'name',l:t('mat_name'),req:1},{k:'kind',l:t('mat_kind'),type:'select',o:['raw','feed','medicine','other'].map(k=>[k,t('kind_'+k)])},{k:'unit',l:t('mat_unit'),v:'kg',req:1}],o=>ins('poultry_materials',o)),
+ m_purch:()=>{if(!S.data.materials.length)return alert(t('st_nomat'));form(t('st_purchase'),[{k:'material_id',l:t('st_mat'),type:'select',o:matOpts()},{k:'move_date',l:t('st_date'),type:'date',v:today(),req:1},{k:'qty',l:t('st_qty'),type:'number',step:'any',req:1},{k:'unit_cost',l:t('st_cost'),type:'number',step:'any',req:1},{k:'partner_id',l:t('st_partner'),type:'select',o:partOpts(['supplier'])},{k:'notes',l:t('r_notes')}],o=>{o.kind='purchase';return ins('poultry_stock_moves',o)})},
+ m_adj:()=>{if(!S.data.materials.length)return alert(t('st_nomat'));form(t('st_adjust'),[{k:'material_id',l:t('st_mat'),type:'select',o:matOpts()},{k:'move_date',l:t('st_date'),type:'date',v:today(),req:1},{k:'qty',l:t('st_qty')+' (+/−)',type:'number',step:'any',req:1},{k:'notes',l:t('r_notes')}],o=>{o.kind='adjust';o.unit_cost=avgCost(o.material_id);return ins('poultry_stock_moves',o)})},
+ m_batch:()=>{if(!matOpts('feed').length||!matOpts().length)return alert(t('st_nomat'));
+  const f=[{k:'out',l:t('st_out'),type:'select',o:matOpts('feed')},{k:'date',l:t('st_date'),type:'date',v:today(),req:1},{k:'qty',l:t('st_outq'),type:'number',step:'any',req:1}];
+  for(let i=1;i<=5;i++){f.push({k:'i'+i+'m',l:t('st_in',i),type:'select',o:[['',t('f_none')]].concat(matOpts())},{k:'i'+i+'q',l:t('st_inq',i),type:'number',step:'any'})}
+  f.push({k:'notes',l:t('r_notes')});
+  form(t('st_batch'),f,async o=>{const ins_=[];for(let i=1;i<=5;i++)if(o['i'+i+'m']&&o['i'+i+'q']>0)ins_.push({m:o['i'+i+'m'],q:o['i'+i+'q']});
+   if(!ins_.length)throw new Error(t('st_inq',1));
+   const need={};ins_.forEach(x=>need[x.m]=(need[x.m]||0)+x.q);const over=Object.keys(need).filter(m=>bal(m)<need[m]-1e-9).map(matName);
+   if(over.length&&!confirm(t('st_over',over.join(', '))))return load();
+   const id=crypto.randomUUID();let tot=0;const mv=ins_.map(x=>{const c=avgCost(x.m)||0;tot+=c*x.q;return{material_id:x.m,move_date:o.date,qty:-x.q,unit_cost:c,kind:'production_in',batch_id:id}});
+   mv.push({material_id:o.out,move_date:o.date,qty:o.qty,unit_cost:tot/o.qty,kind:'production_out',batch_id:id});
+   await api('poultry_batches',{method:'POST',body:{id,batch_date:o.date,output_material_id:o.out,output_qty:o.qty,notes:o.notes},prefer:'return=minimal'});
+   await api('poultry_stock_moves',{method:'POST',body:mv,prefer:'return=minimal'});await load()},t('st_bnote'))},
+ m_vet:()=>{if(!S.data.flocks.length)return alert(t('nof'));form(t('v_add'),[{k:'flock_id',l:t('r_flock'),type:'select',o:S.data.flocks.map(f=>[f.id,f.code])},{k:'rec_date',l:t('r_date'),type:'date',v:today(),req:1},{k:'kind',l:t('v_kind'),type:'select',o:['vaccination','treatment','vet_visit','lab'].map(k=>[k,t('kind_'+k)])},{k:'product',l:t('v_prod')},{k:'status',l:t('v_status'),type:'select',o:[['done',t('v_done')],['planned',t('v_planned')]]},{k:'withdrawal_days',l:t('v_wd'),type:'number',v:0},{k:'cost',l:t('v_cost'),type:'number',step:'any'},{k:'notes',l:t('r_notes')}],o=>ins('poultry_vet',o))},
+ m_partner:()=>form(t('p_add'),[{k:'name',l:t('u_name'),req:1},{k:'kind',l:t('p_kind'),type:'select',o:['customer','supplier','both'].map(k=>[k,t('pk_'+k)])},{k:'phone',l:t('p_phone')}],o=>ins('poultry_partners',o)),
+ m_sale:()=>form(t('s_add'),[{k:'sale_date',l:t('r_date'),type:'date',v:today(),req:1},{k:'flock_id',l:t('r_flock'),type:'select',o:flOpts()},{k:'partner_id',l:t('s_cust'),type:'select',o:partOpts(['customer'])},{k:'kind',l:t('s_kind'),type:'select',o:['live','carcass','product'].map(k=>[k,t('sk_'+k)])},{k:'birds',l:t('s_birds'),type:'number',v:0},{k:'weight_kg',l:t('s_wkg'),type:'number',step:'any',req:1},{k:'price_per_kg',l:t('s_price'),type:'number',step:'any',req:1},{k:'currency',l:t('fl_cur'),v:'EGP'},{k:'paid',l:t('s_paid'),type:'number',step:'any',v:0},{k:'notes',l:t('r_notes')}],o=>{o.birds=o.birds||0;o.paid=o.paid||0;return ins('poultry_sales',o)}),
+ m_slaughter:()=>{if(!S.data.flocks.length)return alert(t('nof'));form(t('sl_add'),[{k:'flock_id',l:t('r_flock'),type:'select',o:S.data.flocks.map(f=>[f.id,f.code])},{k:'slaughter_date',l:t('r_date'),type:'date',v:today(),req:1},{k:'birds_in',l:t('sl_in'),type:'number',req:1},{k:'live_kg_in',l:t('sl_live'),type:'number',step:'any',req:1},{k:'carcass_kg_out',l:t('sl_out'),type:'number',step:'any',req:1},{k:'condemned_birds',l:t('sl_cond'),type:'number',v:0},{k:'notes',l:t('r_notes')}],o=>{o.condemned_birds=o.condemned_birds||0;return ins('poultry_slaughter',o)},t('help_sold'))},
+ m_exp:()=>form(t('fin_add'),[{k:'exp_date',l:t('r_date'),type:'date',v:today(),req:1},{k:'category',l:t('fin_cat'),type:'select',o:['labor','electricity','fuel','water','maintenance','transport','rent','other'].map(k=>[k,t('cat_'+k)])},{k:'flock_id',l:t('r_flock'),type:'select',o:flOpts()},{k:'amount',l:t('fin_amt'),type:'number',step:'any',req:1},{k:'currency',l:t('fl_cur'),v:'EGP'},{k:'notes',l:t('r_notes')}],o=>ins('poultry_expenses',o))});
+// daily record: feed from stock
+ACT.m_rec=e=>{const fid=e.dataset.id||S.flock;const d=e.dataset.d||today();const ex=S.data.daily.find(r=>r.flock_id===fid&&r.rec_date===d)||{};
+  if(!S.data.flocks.length)return alert(t('nof'));
+  const fo=[['',t('r_nofeed')]].concat(matOpts('feed'));
+  form(t('add_rec'),[{k:'flock_id',l:t('r_flock'),type:'select',o:S.data.flocks.map(f=>[f.id,f.code]),v:fid||(flockOpts()[0]||[])[0]},{k:'rec_date',l:t('r_date'),type:'date',v:d,req:1},{k:'mortality',l:t('r_mort'),type:'number',v:ex.mortality??0},{k:'culls',l:t('r_cull'),type:'number',v:ex.culls??0},{k:'feed_kg',l:t('r_feed'),type:'number',step:'any',v:ex.feed_kg??0},{k:'feed_material_id',l:t('r_feedmat'),type:'select',o:fo,v:ex.feed_material_id||''},{k:'water_l',l:t('r_water'),type:'number',step:'any',v:ex.water_l},{k:'avg_weight_g',l:t('r_wt'),type:'number',step:'any',v:ex.avg_weight_g},{k:'temp_c',l:t('r_temp'),type:'number',step:'any',v:ex.temp_c},{k:'notes',l:t('r_notes'),v:ex.notes}],async o=>{
+   o.mortality=o.mortality||0;o.culls=o.culls||0;o.feed_kg=o.feed_kg||0;
+   const rows=await insR('poultry_daily',o,'flock_id,rec_date');const id=rows[0].id;
+   const exm=S.data.moves.find(m=>m.daily_id===id);
+   if(o.feed_material_id&&o.feed_kg>0){await api('poultry_stock_moves?on_conflict=daily_id',{method:'POST',body:{material_id:o.feed_material_id,move_date:o.rec_date,qty:-o.feed_kg,unit_cost:avgCost(o.feed_material_id),kind:'issue_flock',flock_id:o.flock_id,daily_id:id},prefer:'resolution=merge-duplicates,return=minimal'})}
+   else if(exm){await api('poultry_stock_moves?id=eq.'+exm.id,{method:'DELETE'})}
+   await load()},t('r_over'))};
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el||el.tagName==='SELECT')return;const f=ACT[el.dataset.a];if(f){try{await f(el)}catch(x){alert(t('err')+x.message)}}});
 document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.a==='pick')ACT.pick(e.target)});
 function draw(){
@@ -265,9 +411,9 @@ function draw(){
   else if(S.busy&&!S.data){h+=`<main><div class="center">${t('loading')}</div></main>`}
   else if(S.err){h+=`<main><div class="center card">${t('loaderr')}<br><small>${esc(S.err)}</small></div></main>`}
   else{
-    const tabs=[['dash','n_dash'],['flocks','n_flocks'],['sites','n_sites'],['mods','n_mods']];if(S.role==='admin')tabs.push(['users','n_users'],['audit','n_audit']);tabs.push(['set','n_set']);
+    const tabs=[['dash','n_dash'],['flocks','n_flocks'],['stock','n_stock'],['vet','n_vet'],['sales','n_sales'],['fin','n_fin'],['sites','n_sites'],['mods','n_mods']];if(S.role==='admin')tabs.push(['users','n_users'],['audit','n_audit']);tabs.push(['set','n_set']);
     h+=`<nav>${tabs.map(([r,k])=>`<a class="${S.route===r||(r==='flocks'&&S.route==='flock')?'on':''}" data-a="go" data-r="${r}">${t(k)}</a>`).join('')}${canW()?`<span style="flex:1"></span><a class="on" style="background:var(--gold);color:#222" data-a="m_rec">＋ ${t('add_rec')}</a>`:''}</nav><main>`;
-    h+=({dash:vDash,flocks:vFlocks,flock:vFlock,sites:vSites,mods:vMods,users:vUsers,audit:vAudit,set:vSet}[S.route]||vDash)();h+='</main>'}
+    h+=({dash:vDash,flocks:vFlocks,flock:vFlock,sites:vSites,stock:vStock,vet:vVet,sales:vSales,fin:vFin,mods:vMods,users:vUsers,audit:vAudit,set:vSet}[S.route]||vDash)();h+='</main>'}
   if(S.modal){h+=`<div class="modal"><div class="box"><h2>${esc(S.modal.title)}</h2>${S.modal.fields.map(fld).join('')}${S.modal.note?`<p class="muted" style="font-size:12px">${esc(S.modal.note)}</p>`:''}<div class="bar" style="margin-top:14px"><button class="btn" data-a="msave">${t('save')}</button><button class="btn ghost" style="color:#0b5cab" data-a="mcancel">${t('cancel')}</button></div></div></div>`}
   document.getElementById('app').innerHTML=h}
 init();draw();
