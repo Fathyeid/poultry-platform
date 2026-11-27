@@ -62,6 +62,7 @@ svg text{font-family:inherit}
 .act{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef3fa}.act i{font-style:normal;background:#eaf3ff;border-radius:10px;padding:6px}.act span{flex:1}.act small{color:#6b7f99}.empty{text-align:center;color:#6b7f99;padding:24px;background:#f6faff;border-radius:12px}
 .toast.ok{border-color:#2e9e5b;color:#1d7a44}.toast.err{border-color:#c0392b;color:#a32d20}.bad{border-color:#c0392b!important;background:#fff5f4}.fgrid.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fgrid .fc:has(input[type=checkbox]){grid-column:1/-1}.modal .box:has(.fgrid.two){width:min(760px,100%)}@media(max-width:700px){.fgrid.two{grid-template-columns:1fr}}.btn.red{background:#c0392b;color:#fff}
 .drw-bg{position:fixed;inset:0;background:rgba(20,50,90,.35);z-index:70}.drw{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(400px,100%);background:#fff;padding:18px;overflow:auto;box-shadow:-10px 0 40px rgba(11,60,117,.25)}.kv{padding:9px 0;border-bottom:1px solid #eef3fa}.kv small{display:block;color:#6b7f99}.kv b{font-weight:600}.tt select{width:auto;max-width:200px}
+.pb{height:8px;background:#e3ecf7;border-radius:99px;overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;border-radius:99px}.rc .big{font-size:28px;font-weight:700;margin:6px 0;color:#0f2a4a}.rc .big small{font-size:13px;color:#6b7f99}.rg{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#6b7f99}.rg input{width:130px}
 </style></head><body><div id="app"></div>
 <script>
 const CFG={URL:'https://nimfkykshfijxbgwgkrg.supabase.co',ANON:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pbWZreWtzaGZpanhiZ3dna3JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODY4NzgsImV4cCI6MjExMTI2Mjg3OH0.ubwLjgwwTGkbIHdYHGJ6oyZ7F_-rkhvuEtN-eun1dT0',FEED:'https://fathyeid.github.io/feed-formulation/'};
@@ -211,6 +212,8 @@ Object.assign(D.en,{deleted:'Deleted',req_f:'Required field',confirm_t:'Please c
 Object.assign(D.ar,{deleted:'تم الحذف',req_f:'حقل مطلوب',confirm_t:'يرجى التأكيد',confirm_y:'نعم، تابع'});
 Object.assign(D.en,{t_all:'All',detail_t:'Record details'});Object.assign(D.ar,{t_all:'الكل',detail_t:'تفاصيل السجل'});
 Object.assign(D.en,{close:'Close'});Object.assign(D.ar,{close:'إغلاق'});
+Object.assign(D.en,{r_from:'From',r_to:'To',v_overdue:'overdue',v_upcoming:'Upcoming vet items'});
+Object.assign(D.ar,{r_from:'من',r_to:'إلى',v_overdue:'متأخر',v_upcoming:'البنود البيطرية القادمة'});
 const SK='pl_sb_session',LS=localStorage;
 let LANG=LS.getItem('suite_lang')==='ar'?'ar':'en';
 const t=(k,...a)=>{let s=(D[LANG][k]!==undefined?D[LANG][k]:k);a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -448,17 +451,17 @@ function alerts2(cs){const out=[],d=S.data;
   const cv=coverDays(cs.filter(c=>c.f.status==='open'));if(cv!=null&&cv<3)out.push(['er',t('a_cover',nf(cv,1))]);return out.concat(coldAlerts())}
 const tb=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
 const dx=(tbl,id)=>`<button class="btn sm red" data-a="delx" data-t="${tbl}" data-id="${id}">${t('del')}</button>`;
-function vStock(){const d=S.data;
+function vStock0(){const d=S.data;
   const mats=d.materials.map(m=>{const b=bal(m.id),a=avgCost(m.id);return `<tr><td><b>${esc(m.name)}</b></td><td>${t('kind_'+m.kind)}</td><td>${esc(m.unit)}</td><td>${nf(b,1)}</td><td>${nf(a,2)}</td><td>${a!=null?nf(b*a,0):'—'}</td><td>${canW()?dx('poultry_materials',m.id):''}</td></tr>`});
   const mv=d.moves.slice(0,100).map(m=>`<tr><td>${m.move_date}</td><td>${esc(matName(m.material_id))}</td><td>${t('mv_'+m.kind)}</td><td>${nf(m.qty,1)}</td><td>${nf(m.unit_cost,2)}</td><td>${esc(partName(m.partner_id)||flockCode(m.flock_id))}</td><td>${esc(m.notes||'')}</td></tr>`);
   return `<div class="bar"><h2 style="flex:1;margin:0">${t('n_stock')}</h2>${canW()?`<button class="btn" data-a="m_mat">${t('mat_add')}</button><button class="btn" data-a="m_purch">${t('st_purchase')}</button><button class="btn gold" data-a="m_batch">${t('st_batch')}</button><button class="btn ghost" style="color:#0b5cab" data-a="m_adj">${t('st_adjust')}</button>`:''}</div>
   <div class="alert in">${t('st_note')} <a href="${CFG.FEED}" target="_blank" rel="noopener">${t('feedlink')} ↗</a></div>
   <div class="card">${d.materials.length?tb([t('st_mat'),t('mat_kind'),t('mat_unit'),t('st_bal'),t('st_avg'),t('st_val'),''],mats):t('st_nomat')}</div>
   <div class="card" style="margin-top:12px"><h3>${t('st_moves')}</h3>${d.moves.length?tb([t('st_date'),t('st_mat'),t('st_type'),t('st_qty'),t('st_cost'),t('st_partner')+' / '+t('r_flock'),t('r_notes')],mv):t('norec')}</div>`}
-function vVet(){const d=S.data;
+function vVet0(){const d=S.data;
   const rows=d.vet.map(v=>`<tr><td>${v.rec_date}</td><td>${esc(flockCode(v.flock_id))}</td><td>${t('kind_'+v.kind)}</td><td>${esc(v.product||'')}</td><td><span class="tag ${v.status==='done'?'ok':'wr'}">${t('v_'+v.status)}</span></td><td>${v.withdrawal_days?addDays(v.rec_date,Number(v.withdrawal_days)):'—'}</td><td>${nf(v.cost,0)}</td><td>${esc(v.notes||'')}</td><td>${canW()?(v.status==='planned'?`<button class="btn sm" data-a="vdone" data-id="${v.id}">${t('v_done_btn')}</button> `:'')+dx('poultry_vet',v.id):''}</td></tr>`);
   return `<div class="bar"><h2 style="flex:1;margin:0">${t('v_title')}</h2>${canW()?`<button class="btn" data-a="m_vet">${t('v_add')}</button>`:''}</div><div class="card">${d.vet.length?tb([t('r_date'),t('r_flock'),t('v_kind'),t('v_prod'),t('v_status'),t('v_until'),t('v_cost'),t('r_notes'),''],rows):t('norec')}</div>`}
-function vSales(){const d=S.data;
+function vSales0(){const d=S.data;
   const sr=d.sales.map(s=>`<tr><td>${s.sale_date}</td><td>${esc(partName(s.partner_id))}</td><td>${esc(flockCode(s.flock_id))}</td><td>${t('sk_'+s.kind)}</td><td>${nf(s.birds)}</td><td>${nf(s.weight_kg,1)}</td><td>${nf(s.price_per_kg,2)}</td><td>${nf(saleTot(s),0)} ${esc(s.currency||'')}</td><td>${nf(s.paid,0)}</td><td>${nf(saleTot(s)-Number(s.paid),0)}</td><td>${canW()?dx('poultry_sales',s.id):''}</td></tr>`);
   const sl=d.slaughter.map(s=>`<tr><td>${s.slaughter_date}</td><td>${esc(flockCode(s.flock_id))}</td><td>${nf(s.birds_in)}</td><td>${nf(s.live_kg_in,1)}</td><td>${nf(s.carcass_kg_out,1)}</td><td><b>${nf(s.carcass_kg_out/s.live_kg_in*100,1)}%</b></td><td>${nf(s.condemned_birds)}</td><td>${canW()?dx('poultry_slaughter',s.id):''}</td></tr>`);
   const pr=d.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${t('pk_'+p.kind)}</td><td>${esc(p.phone||'')}</td><td>${canW()?dx('poultry_partners',p.id):''}</td></tr>`);
@@ -604,7 +607,7 @@ function coldAlerts(){const out=[],lim=addDays(today(),7);S.data.crooms.map(ccal
   if(c.bad)out.push(['er',t('cs_alert_t').replace('%1',c.r.code).replace('%2',c.tp.temp_c).replace('%3',c.r.min_c).replace('%4',c.r.max_c)]);
   const ex=Object.keys(c.prods).filter(k=>c.prods[k].bal>0.5&&c.prods[k].exp&&c.prods[k].exp<=lim);
   if(ex.length)out.push(['wr',t('cs_alert_e').replace('%1',c.r.code).replace('%2',ex.join(', '))])});return out}
-function vCold(){const d=S.data,cs=d.crooms.map(ccalc),al=coldAlerts();
+function vCold0(){const d=S.data,cs=d.crooms.map(ccalc),al=coldAlerts();
   const rr=cs.map(c=>`<tr><td><b>${esc(c.r.code)}</b> ${c.r.notes==='TEST'?'<span class="tag test">TEST</span>':''}</td><td>${t('cs_'+c.r.kind)}</td><td>${nf(c.r.capacity_kg)}</td><td>${c.r.min_c} / ${c.r.max_c}</td><td>${nf(c.stock,0)}</td><td>${nf(c.util,1)}</td><td>${c.tp?c.tp.temp_c+' <span class="tag '+(c.bad?'er':'ok')+'">'+t(c.bad?'cs_bad':'cs_ok')+'</span>':'<span class="tag wr">'+t('cs_nolog')+'</span>'}</td><td>${canW()?dx('poultry_cold_rooms',c.r.id):''}</td></tr>`);
   const pr=[];cs.forEach(c=>Object.keys(c.prods).forEach(k=>pr.push(`<tr><td>${esc(c.r.code)}</td><td>${esc(k)}</td><td>${nf(c.prods[k].bal,0)}</td><td>${c.prods[k].exp||''}</td></tr>`)));
   const mv=d.cmoves.slice().sort((a,b)=>a.move_date<b.move_date?1:-1).slice(0,30).map(m=>`<tr><td>${m.move_date}</td><td>${esc(crName(m.room_id))}</td><td>${t('cs_'+m.kind)}</td><td>${esc(m.product)}</td><td>${nf(m.qty_kg,0)}</td><td>${m.expiry_date||''}</td><td>${canW()?dx('poultry_cold_moves',m.id):''}</td></tr>`);
@@ -687,19 +690,39 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsq')return;const r=docu
 document.addEventListener('click',e=>{if(!e.target.closest('.bell')){const n=document.getElementById('notif');if(n)n.style.display='none'}if(!e.target.closest('.gs')){const r=document.getElementById('gsres');if(r)r.style.display='none'}});
 /* table enhancer: search, sort, pagination (presentation only) */
 function enhance(){document.querySelectorAll('#app .tw').forEach(tw=>{const tbl=tw.querySelector('table');if(!tbl||tw.dataset.enh)return;tw.dataset.enh=1;const head=tbl.rows[0];if(!head)return;const body=tbl.tBodies[0]||tbl;let rows=[...tbl.rows].slice(1);if(rows.length<2)return;
-  const st={q:'',p:0,ps:15,col:-1,dir:1,cf:{}};const tt=document.createElement('div');tt.className='tt';const cnt=document.createElement('small');
+  const st={q:'',p:0,ps:15,col:-1,dir:1,cf:{},rg:{}};const tt=document.createElement('div');tt.className='tt';const cnt=document.createElement('small');
   if(rows.length>5){const i=document.createElement('input');i.placeholder=t('t_search');i.oninput=()=>{st.q=i.value.toLowerCase();st.p=0;ap()};tt.appendChild(i)}[...head.cells].forEach((th,ci)=>{const vals=[...new Set(rows.map(r=>r.cells[ci]?r.cells[ci].textContent.trim():''))].filter(x=>x&&x.length<28);if(th.textContent.trim()&&rows.length>=4&&vals.length>=2&&vals.length<=5&&vals.length<rows.length&&!vals.every(v=>/^[-\d.,%\s]+$/.test(v))){const sl=document.createElement('select');sl.innerHTML=`<option value="">${esc(th.textContent.trim())}: ${t('t_all')}</option>`+vals.sort().map(v=>`<option>${esc(v)}</option>`).join('');sl.onchange=()=>{st.cf[ci]=sl.value;st.p=0;ap()};tt.appendChild(sl)}});
+  let nn=0;[...head.cells].forEach((th,ci)=>{if(!th.textContent.trim()||rows.length<4)return;const vs=rows.map(r=>r.cells[ci]?r.cells[ci].textContent.trim():'').filter(x=>x&&x!=='—');if(vs.length<3)return;
+   const isD=vs.every(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)),isN=!isD&&vs.every(v=>/^-?[\d,]+(\.\d+)?\s*(%|[A-Za-z]{0,4})?$/.test(v))&&new Set(vs).size>2;
+   if(!(isD||(isN&&nn<2)))return;if(isN)nn++;const w=document.createElement('span');w.className='rg';const mk=ph=>{const i=document.createElement('input');i.type=isD?'date':'number';i.step='any';i.title=th.textContent.trim()+' '+ph;i.placeholder=ph;return i};
+   const a=mk(t('r_from')),b=mk(t('r_to'));w.append(document.createTextNode(th.textContent.trim()+': '),a,b);const up=()=>{st.rg[ci]=[a.value,b.value];st.p=0;ap()};a.oninput=up;b.oninput=up;tt.appendChild(w)});
   tt.appendChild(cnt);tw.before(tt);
   const pg=document.createElement('div');pg.className='pg';tw.after(pg);
   const num=s=>{const x=parseFloat(String(s).replace(/[,%\s]/g,''));return isNaN(x)?null:x};
   [...head.cells].forEach((th,ci)=>{if(!th.textContent.trim())return;th.classList.add('srt');th.onclick=()=>{st.dir=st.col===ci?-st.dir:1;st.col=ci;rows.sort((a,b)=>{const x=a.cells[ci]?a.cells[ci].textContent.trim():'',y=b.cells[ci]?b.cells[ci].textContent.trim():'',nx=num(x),ny=num(y);return(nx!==null&&ny!==null?nx-ny:x.localeCompare(y))*st.dir});rows.forEach(r=>body.appendChild(r));[...head.cells].forEach(c=>c.removeAttribute('data-s'));th.setAttribute('data-s',st.dir);st.p=0;ap()}});
-  function ap(){const f=rows.filter(r=>(!st.q||r.textContent.toLowerCase().includes(st.q))&&Object.keys(st.cf).every(k=>!st.cf[k]||(r.cells[k]&&r.cells[k].textContent.trim()===st.cf[k])));const pages=Math.max(1,Math.ceil(f.length/st.ps));st.p=Math.min(st.p,pages-1);rows.forEach(r=>r.style.display='none');f.slice(st.p*st.ps,(st.p+1)*st.ps).forEach(r=>r.style.display='');cnt.textContent=f.length+' '+t('t_rows')+(f.length===0?' · '+t('t_nomatch'):'');
+  function ap(){const f=rows.filter(r=>(!st.q||r.textContent.toLowerCase().includes(st.q))&&Object.keys(st.rg).every(k=>{const[lo,hi]=st.rg[k],c=r.cells[k]?r.cells[k].textContent.trim():'';if(!lo&&!hi)return true;const dt=/^\d{4}-/.test(c);const v=dt?c:parseFloat(c.replace(/,/g,''));if(dt?!c:isNaN(v))return false;const L=dt?lo:(lo===''?null:Number(lo)),H=dt?hi:(hi===''?null:Number(hi));return(L===''||L===null||v>=L)&&(H===''||H===null||v<=H)})&&Object.keys(st.cf).every(k=>!st.cf[k]||(r.cells[k]&&r.cells[k].textContent.trim()===st.cf[k])));const pages=Math.max(1,Math.ceil(f.length/st.ps));st.p=Math.min(st.p,pages-1);rows.forEach(r=>r.style.display='none');f.slice(st.p*st.ps,(st.p+1)*st.ps).forEach(r=>r.style.display='');cnt.textContent=f.length+' '+t('t_rows')+(f.length===0?' · '+t('t_nomatch'):'');
    pg.innerHTML=pages>1?`<button class="btn sm ghost" ${st.p?'':'disabled'}>${t('t_prev')}</button><span>${t('t_page')} ${st.p+1} / ${pages}</span><button class="btn sm ghost" ${st.p<pages-1?'':'disabled'}>${t('t_next')}</button>`:'';if(pages>1){const b=pg.querySelectorAll('button');b[0].onclick=()=>{st.p--;ap()};b[1].onclick=()=>{st.p++;ap()}}}
   rows.forEach(r=>{if(r.dataset.a)return;r.style.cursor='zoom-in';r.onclick=ev=>{if(ev.target.closest('button,a,input,select'))return;openDrawer(head,r)}});
   ap()})}
 function openDrawer(head,r){const o=document.createElement('div');o.className='drw-bg';const kv=[...r.cells].map((c,i)=>({k:head.cells[i]?head.cells[i].textContent.trim():'',v:c.textContent.trim()})).filter(x=>x.k);
  o.innerHTML=`<div class="drw"><div class="bar"><h3 style="flex:1;margin:0">${t('detail_t')}</h3><button class="btn ghost" id="dx">✕ ${t('close')}</button></div>${kv.map(x=>`<div class="kv"><small>${esc(x.k)}</small><b>${esc(x.v||'—')}</b></div>`).join('')}</div>`;
  document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('#dx').onclick=cl;o.onclick=e=>{if(e.target===o)cl()}}
+
+/* ---------- per-module layouts (wrappers; logic unchanged) ---------- */
+function afterBar(o,b){const i=o.indexOf('</div>');return i<0?o+b:o.slice(0,i+6)+b+o.slice(i+6)}
+function pbar(p,col){return `<div class="pb"><i style="width:${Math.max(0,Math.min(100,p))}%;background:${col||'#2e9e5b'}"></i></div>`}
+function vCold(){const o=vCold0(),d=S.data,cs=d.crooms.map(ccalc);if(!cs.length)return o;
+ return afterBar(o,`<div class="grid k" style="margin-top:12px">`+cs.map(c=>{const col=!c.tp?'#c9a227':c.bad?'#c0392b':'#2e9e5b';return `<div class="card rc" style="border-top:4px solid ${col}"><div class="bar"><b style="flex:1">${esc(c.r.code)}</b>${c.r.notes==='TEST'?'<span class="tag test">TEST</span>':''}</div><div class="big" style="color:${col}">${c.tp?c.tp.temp_c+'°C':'—'}</div><small class="muted">${t('cs_min')} ${c.r.min_c} / ${t('cs_max')} ${c.r.max_c} °C</small><div style="margin-top:8px"><small>${t('cs_util')} ${nf(c.util,0)}%</small>${pbar(c.util,c.util>95?'#c0392b':'#0b5cab')}</div><small class="muted">${nf(c.stock,0)} / ${nf(c.r.capacity_kg)} kg</small></div>`}).join('')+`</div>`)}
+function vStock(){const o=vStock0(),d=S.data;if(!d.materials.length)return o;
+ const rows=d.materials.map(m=>{const b=bal(m.id),a=avgCost(m.id);return{m,b,v:a!=null?b*a:0}}),mx=Math.max(...rows.map(r=>r.b),1),tv=rows.reduce((s,r)=>s+r.v,0);
+ return afterBar(o,`<div class="grid k" style="margin-top:12px">${kpi(t('n_stock'),nf(rows.length))}${kpi(t('st_val'),nf(tv,0))}</div><div class="grid k" style="margin-top:12px">`+rows.map(r=>`<div class="card rc"><b>${esc(r.m.name)}</b><div class="big">${nf(r.b,1)} <small>${esc(r.m.unit)}</small></div>${pbar(r.b/mx*100,r.b<=0?'#c0392b':'#0b5cab')}<small class="muted">${t('kind_'+r.m.kind)} · ${t('st_val')} ${nf(r.v,0)}</small></div>`).join('')+`</div>`)}
+function vVet(){const o=vVet0(),d=S.data;if(!d.vet.length)return o;
+ const pl=d.vet.filter(v=>v.status==='planned').sort((a,b)=>a.rec_date<b.rec_date?-1:1),dn=d.vet.filter(v=>v.status==='done'),tc=d.vet.reduce((s,v)=>s+Number(v.cost||0),0),od=pl.filter(v=>v.rec_date<today()).length;
+ return afterBar(o,`<div class="grid k" style="margin-top:12px">${kpi(t('v_planned'),nf(pl.length),od?od+' '+t('v_overdue'):'')}${kpi(t('v_done'),nf(dn.length))}${kpi(t('v_cost'),nf(tc,0))}</div>`+(pl.length?`<div class="card" style="margin-top:12px"><h3>${t('v_upcoming')}</h3>`+pl.slice(0,6).map(v=>`<div class="act"><i>${v.rec_date<today()?'⚠️':'📅'}</i><span>${esc(flockCode(v.flock_id))} · ${esc(v.product||'')} · ${t('kind_'+v.kind)}</span><small>${v.rec_date}</small></div>`).join('')+`</div>`:''))}
+function vSales(){const o=vSales0(),d=S.data;if(!d.sales.length)return o;
+ const tot=d.sales.reduce((s,x)=>s+saleTot(x),0),pd=d.sales.reduce((s,x)=>s+Number(x.paid||0),0),birds=d.sales.reduce((s,x)=>s+Number(x.birds||0),0),cur=d.sales[0].currency||'';
+ const yl=d.slaughter.length?d.slaughter.reduce((s,x)=>s+x.carcass_kg_out,0)/d.slaughter.reduce((s,x)=>s+x.live_kg_in,0)*100:null;
+ return afterBar(o,`<div class="grid k" style="margin-top:12px">${kpi(t('s_total'),nf(tot,0),cur)}${kpi(t('s_paid'),nf(pd,0),tot?nf(pd/tot*100,0)+'%':'')}${kpi(t('s_due'),nf(tot-pd,0),cur)}${kpi(t('s_birds'),nf(birds))}${kpi(t('sl_yield'),yl!=null?nf(yl,1)+'%':'—')}</div>`)}
 
 function draw(){
   const ar=LANG==='ar';document.documentElement.lang=LANG;document.documentElement.dir=ar?'rtl':'ltr';document.title=t('app');
